@@ -1,0 +1,1820 @@
+{
+  "tieu_de": "Báo cáo nhân viên đi khách và tiền đã chuyển 30 ngày",
+  "mo_ta": "Nhân viên có ca đi khách và số tiền đã chuyển (remit) đã xác minh trong 30 ngày gần nhất. Lọc theo khoảng ngày và username để đọc dễ dàng.",
+  "tao_luc": "27/12/2026 20:04:11",
+  "du_lieu_lay_luc": "27/12/2026 19:27:24",
+  "so_ngay": 30,
+  "tu_ngay": "2026-11-27",
+  "den_ngay": "2026-12-27",
+  "ngay_min": "2026-11-29",
+  "ngay_max": "2026-12-27",
+  "nguon": "Tin nhắn riêng 30 ngày của 2 tài khoản CSKH @xiuche_gaigoi2025, @manila_xiuche2026; biên lai remit đã mở ảnh kiểm tra thực tế.",
+  "sheet_url": "https://docs.google.com/spreadsheets/d/19WFKKYJHRRmYlckX8q1NIcQYVk5_vivSDWv0Z_5kXm8/edit",
+  "tong_hop": {
+    "so_nhan_vien_trong_danh_sach": 257,
+    "so_nhan_vien_di_khach": 13,
+    "so_ca_di_khach": 26,
+    "so_ca_khach_tra_online": 12,
+    "so_ca_thu_tien_mat": 12,
+    "so_ca_chua_ro": 2,
+    "so_nhan_vien_da_chuyen_tien": 5,
+    "so_lan_chuyen_tien": 9,
+    "tong_tien_da_chuyen": 13000,
+    "so_nhan_vien_chua_thay_chuyen": 4,
+    "so_nhan_vien_chi_online": 4
+  },
+  "nhan_vien": [
+    {
+      "code": "002",
+      "username": "@izell_13",
+      "ten": "7090-002",
+      "link_chat": "https://t.me/izell_13",
+      "so_ca": 2,
+      "so_ca_online": 1,
+      "so_ca_tien_mat": 1,
+      "so_ca_chua_ro": 0,
+      "tong_tien_da_chuyen": 2000,
+      "so_lan_chuyen": 1,
+      "trang_thai_tien": "Đã chuyển tiền"
+    },
+    {
+      "code": "029",
+      "username": "@vane_1128",
+      "ten": "029-Pasay",
+      "link_chat": "https://t.me/vane_1128",
+      "so_ca": 1,
+      "so_ca_online": 0,
+      "so_ca_tien_mat": 1,
+      "so_ca_chua_ro": 0,
+      "tong_tien_da_chuyen": 1000,
+      "so_lan_chuyen": 1,
+      "trang_thai_tien": "Đã chuyển tiền"
+    },
+    {
+      "code": "196",
+      "username": "@dnd_88888",
+      "ten": "196-rosie",
+      "link_chat": "https://t.me/dnd_88888",
+      "so_ca": 3,
+      "so_ca_online": 0,
+      "so_ca_tien_mat": 2,
+      "so_ca_chua_ro": 1,
+      "tong_tien_da_chuyen": 4000,
+      "so_lan_chuyen": 3,
+      "trang_thai_tien": "Đã chuyển tiền"
+    },
+    {
+      "code": "291",
+      "username": "@ayumi1444",
+      "ten": "291-Pasay-Ayumi 上次叫过了。服务可以的",
+      "link_chat": "https://t.me/ayumi1444",
+      "so_ca": 1,
+      "so_ca_online": 1,
+      "so_ca_tien_mat": 0,
+      "so_ca_chua_ro": 0,
+      "tong_tien_da_chuyen": 0,
+      "so_lan_chuyen": 0,
+      "trang_thai_tien": "Chỉ khách trả online"
+    },
+    {
+      "code": "375",
+      "username": "@mayyyyyyex",
+      "ten": "375-mập đổi - đổi 2 nhát - tatuig",
+      "link_chat": "https://t.me/mayyyyyyex",
+      "so_ca": 1,
+      "so_ca_online": 0,
+      "so_ca_tien_mat": 1,
+      "so_ca_chua_ro": 0,
+      "tong_tien_da_chuyen": 0,
+      "so_lan_chuyen": 0,
+      "trang_thai_tien": "Chưa thấy chuyển tiền"
+    },
+    {
+      "code": "385",
+      "username": "@marj_santi",
+      "ten": "385 - brace tooth- makati - 322 recommend",
+      "link_chat": "https://t.me/marj_santi",
+      "so_ca": 1,
+      "so_ca_online": 1,
+      "so_ca_tien_mat": 0,
+      "so_ca_chua_ro": 0,
+      "tong_tien_da_chuyen": 0,
+      "so_lan_chuyen": 0,
+      "trang_thai_tien": "Chỉ khách trả online"
+    },
+    {
+      "code": "402",
+      "username": "@akhera02",
+      "ten": "542-402",
+      "link_chat": "https://t.me/akhera02",
+      "so_ca": 1,
+      "so_ca_online": 0,
+      "so_ca_tien_mat": 1,
+      "so_ca_chua_ro": 0,
+      "tong_tien_da_chuyen": 1000,
+      "so_lan_chuyen": 1,
+      "trang_thai_tien": "Đã chuyển tiền"
+    },
+    {
+      "code": "440",
+      "username": "@yumiii0823",
+      "ten": "440 -",
+      "link_chat": "https://t.me/yumiii0823",
+      "so_ca": 1,
+      "so_ca_online": 1,
+      "so_ca_tien_mat": 0,
+      "so_ca_chua_ro": 0,
+      "tong_tien_da_chuyen": 0,
+      "so_lan_chuyen": 0,
+      "trang_thai_tien": "Chỉ khách trả online"
+    },
+    {
+      "code": "450",
+      "username": "@xscarchan",
+      "ten": "446- pasay-recommend",
+      "link_chat": "https://t.me/xscarchan",
+      "so_ca": 1,
+      "so_ca_online": 0,
+      "so_ca_tien_mat": 1,
+      "so_ca_chua_ro": 0,
+      "tong_tien_da_chuyen": 0,
+      "so_lan_chuyen": 0,
+      "trang_thai_tien": "Chưa thấy chuyển tiền"
+    },
+    {
+      "code": "486",
+      "username": "@ixekial",
+      "ten": "486-trung bình -molly- 461 recommend",
+      "link_chat": "https://t.me/ixekial",
+      "so_ca": 1,
+      "so_ca_online": 1,
+      "so_ca_tien_mat": 0,
+      "so_ca_chua_ro": 0,
+      "tong_tien_da_chuyen": 0,
+      "so_lan_chuyen": 0,
+      "trang_thai_tien": "Chỉ khách trả online"
+    },
+    {
+      "code": "633",
+      "username": "@muning0720",
+      "ten": "633-Luna-Message me and i will reply to you",
+      "link_chat": "https://t.me/muning0720",
+      "so_ca": 2,
+      "so_ca_online": 1,
+      "so_ca_tien_mat": 1,
+      "so_ca_chua_ro": 0,
+      "tong_tien_da_chuyen": 0,
+      "so_lan_chuyen": 0,
+      "trang_thai_tien": "Chưa thấy chuyển tiền"
+    },
+    {
+      "code": "802",
+      "username": "@harii0109",
+      "ten": "802 -Ha rii",
+      "link_chat": "https://t.me/harii0109",
+      "so_ca": 4,
+      "so_ca_online": 3,
+      "so_ca_tien_mat": 1,
+      "so_ca_chua_ro": 0,
+      "tong_tien_da_chuyen": 0,
+      "so_lan_chuyen": 0,
+      "trang_thai_tien": "Chưa thấy chuyển tiền"
+    },
+    {
+      "code": "805",
+      "username": "@liiim018",
+      "ten": "805-YUKI🍀 - không mát xa",
+      "link_chat": "https://t.me/liiim018",
+      "so_ca": 7,
+      "so_ca_online": 3,
+      "so_ca_tien_mat": 3,
+      "so_ca_chua_ro": 1,
+      "tong_tien_da_chuyen": 5000,
+      "so_lan_chuyen": 3,
+      "trang_thai_tien": "Đã chuyển tiền"
+    }
+  ],
+  "ca_di_khach": [
+    {
+      "ngay": "2026-11-29",
+      "ngay_vn": "29/11/2026",
+      "thang": "2026-11",
+      "code": "402",
+      "username": "@akhera02",
+      "ten": "542-402",
+      "dia_diem": "S residence, tower1",
+      "goi_dich_vu": "1papa",
+      "hinh_thuc": "Thu tiền mặt",
+      "trang_thai": "Có lệnh thu tiền mặt",
+      "link": "https://t.me/akhera02/480044",
+      "so_tin": 55,
+      "bang_chung": [
+        {
+          "gio": "15:53:33",
+          "huong": "Tài khoản",
+          "noi_dung": "S residence, tower1",
+          "link": "https://t.me/akhera02/480044"
+        },
+        {
+          "gio": "15:53:37",
+          "huong": "Tài khoản",
+          "noi_dung": "Fast go",
+          "link": "https://t.me/akhera02/480045"
+        },
+        {
+          "gio": "15:55:20",
+          "huong": "Tài khoản",
+          "noi_dung": "1papa",
+          "link": "https://t.me/akhera02/480054"
+        },
+        {
+          "gio": "16:11:19",
+          "huong": "Tài khoản",
+          "noi_dung": "On the way ?",
+          "link": "https://t.me/akhera02/480083"
+        },
+        {
+          "gio": "16:14:16",
+          "huong": "Nhân viên",
+          "noi_dung": "Almost done to prepare",
+          "link": "https://t.me/akhera02/480084"
+        },
+        {
+          "gio": "16:23:30",
+          "huong": "Tài khoản",
+          "noi_dung": "On the way ?",
+          "link": "https://t.me/akhera02/480087"
+        },
+        {
+          "gio": "16:38:39",
+          "huong": "Nhân viên",
+          "noi_dung": "Arrived",
+          "link": "https://t.me/akhera02/480096"
+        },
+        {
+          "gio": "16:47:17",
+          "huong": "Nhân viên",
+          "noi_dung": "I’m here at the front desk",
+          "link": "https://t.me/akhera02/480125"
+        }
+      ]
+    },
+    {
+      "ngay": "2026-12-04",
+      "ngay_vn": "04/12/2026",
+      "thang": "2026-12",
+      "code": "196",
+      "username": "@dnd_88888",
+      "ten": "196-rosie",
+      "dia_diem": "Gm residence paranaque",
+      "goi_dich_vu": "1papa",
+      "hinh_thuc": "Thu tiền mặt",
+      "trang_thai": "Có lệnh thu tiền mặt",
+      "link": "https://t.me/dnd_88888/480685",
+      "so_tin": 37,
+      "bang_chung": [
+        {
+          "gio": "18:46:28",
+          "huong": "Tài khoản",
+          "noi_dung": ".prepare",
+          "link": "https://t.me/dnd_88888/480685"
+        },
+        {
+          "gio": "18:46:36",
+          "huong": "Tài khoản",
+          "noi_dung": "1papa",
+          "link": "https://t.me/dnd_88888/480687"
+        },
+        {
+          "gio": "19:35:53",
+          "huong": "Tài khoản",
+          "noi_dung": "Gm residence paranaque",
+          "link": "https://t.me/dnd_88888/480714"
+        },
+        {
+          "gio": "20:03:30",
+          "huong": "Nhân viên",
+          "noi_dung": "on the way",
+          "link": "https://t.me/dnd_88888/480734"
+        },
+        {
+          "gio": "20:29:29",
+          "huong": "Tài khoản",
+          "noi_dung": "floor 2  room 2b ⏎  ⏎  ⏎ 1papa 1 hour  ⏎  ⏎ focus blowjob ⏎  ⏎ dont get contact client if he ask ⏎  ⏎ after service collect 4k cash",
+          "link": "https://t.me/dnd_88888/480744"
+        },
+        {
+          "gio": "22:12:06",
+          "huong": "Nhân viên",
+          "noi_dung": "i’m done boss",
+          "link": "https://t.me/dnd_88888/480746"
+        },
+        {
+          "gio": "22:33:06",
+          "huong": "Nhân viên",
+          "noi_dung": "how much",
+          "link": "https://t.me/dnd_88888/480749"
+        }
+      ]
+    },
+    {
+      "ngay": "2026-12-04",
+      "ngay_vn": "04/12/2026",
+      "thang": "2026-12",
+      "code": "805",
+      "username": "@liiim018",
+      "ten": "805-YUKI🍀 - không mát xa",
+      "dia_diem": "Makati Avenue, 8300 Anza, Makati, 1210 Kalakhang Maynila ⏎ Hotel Sogo - Makati Ave.",
+      "goi_dich_vu": "1papa 1 hour ⏎ focus blowjob ⏎ ⏎ after service collect payment 4k cash",
+      "hinh_thuc": "Khách trả online",
+      "trang_thai": "Khách trả online",
+      "link": "https://t.me/Liiim018/21922",
+      "so_tin": 64,
+      "bang_chung": [
+        {
+          "gio": "03:28:31",
+          "huong": "Tài khoản",
+          "noi_dung": "Makati Avenue, 8300 Anza, Makati, 1210 Kalakhang Maynila ⏎ Hotel Sogo - Makati Ave.",
+          "link": "https://t.me/Liiim018/21922"
+        },
+        {
+          "gio": "03:28:36",
+          "huong": "Tài khoản",
+          "noi_dung": "Fast go",
+          "link": "https://t.me/Liiim018/21923"
+        },
+        {
+          "gio": "03:43:52",
+          "huong": "Nhân viên",
+          "noi_dung": "Ok boss otw",
+          "link": "https://t.me/Liiim018/21938"
+        },
+        {
+          "gio": "04:05:17",
+          "huong": "Tài khoản",
+          "noi_dung": "1papa 1 hour  ⏎ focus blowjob  ⏎  ⏎ after service collect payment 4k cash",
+          "link": "https://t.me/Liiim018/21956"
+        },
+        {
+          "gio": "04:05:54",
+          "huong": "Nhân viên",
+          "noi_dung": "How much my commission boss",
+          "link": "https://t.me/Liiim018/21958"
+        },
+        {
+          "gio": "04:11:37",
+          "huong": "Tài khoản",
+          "noi_dung": "1papa 1 hour  ⏎ focus blowjob  ⏎  ⏎ after service collect payment 4k cash",
+          "link": "https://t.me/Liiim018/21967"
+        },
+        {
+          "gio": "04:45:39",
+          "huong": "Tài khoản",
+          "noi_dung": "client already paid online",
+          "link": "https://t.me/Liiim018/21969"
+        }
+      ]
+    },
+    {
+      "ngay": "2026-12-09",
+      "ngay_vn": "09/12/2026",
+      "thang": "2026-12",
+      "code": "802",
+      "username": "@harii0109",
+      "ten": "802 -Ha rii",
+      "dia_diem": "Makati Avenue, 8300 Anza, Makati, 1210 Kalakhang Maynila",
+      "goi_dich_vu": "1papa 1 hour ⏎ ⏎ ⏎ Focus blowjob ⏎ ⏎ ⏎ After service collect 4K cash only",
+      "hinh_thuc": "Khách trả online",
+      "trang_thai": "Khách trả online",
+      "link": "https://t.me/Harii0109/481232",
+      "so_tin": 49,
+      "bang_chung": [
+        {
+          "gio": "03:14:25",
+          "huong": "Nhân viên",
+          "noi_dung": "Do I prepare ?",
+          "link": "https://t.me/Harii0109/481231"
+        },
+        {
+          "gio": "03:14:59",
+          "huong": "Tài khoản",
+          "noi_dung": "Later , if you are fast prepare , later i call you then youncan prepare",
+          "link": "https://t.me/Harii0109/481232"
+        },
+        {
+          "gio": "04:01:54",
+          "huong": "Tài khoản",
+          "noi_dung": "Makati Avenue, 8300 Anza, Makati, 1210 Kalakhang Maynila",
+          "link": "https://t.me/Harii0109/481245"
+        },
+        {
+          "gio": "04:02:25",
+          "huong": "Nhân viên",
+          "noi_dung": "Okay boss prepare",
+          "link": "https://t.me/Harii0109/481247"
+        },
+        {
+          "gio": "04:19:02",
+          "huong": "Nhân viên",
+          "noi_dung": "Otw boss",
+          "link": "https://t.me/Harii0109/481254"
+        },
+        {
+          "gio": "04:33:29",
+          "huong": "Nhân viên",
+          "noi_dung": "I’m here boss",
+          "link": "https://t.me/Harii0109/481265"
+        },
+        {
+          "gio": "04:33:35",
+          "huong": "Nhân viên",
+          "noi_dung": "At sogo hotel ?",
+          "link": "https://t.me/Harii0109/481266"
+        },
+        {
+          "gio": "04:41:18",
+          "huong": "Nhân viên",
+          "noi_dung": "I’m here at inside",
+          "link": "https://t.me/Harii0109/481278"
+        }
+      ]
+    },
+    {
+      "ngay": "2026-12-12",
+      "ngay_vn": "12/12/2026",
+      "thang": "2026-12",
+      "code": "805",
+      "username": "@liiim018",
+      "ten": "805-YUKI🍀 - không mát xa",
+      "dia_diem": "Queensland hotel pasay",
+      "goi_dich_vu": "Fast go",
+      "hinh_thuc": "Chưa rõ",
+      "trang_thai": "Có ca (chưa rõ kết quả)",
+      "link": "https://t.me/Liiim018/22047",
+      "so_tin": 13,
+      "bang_chung": [
+        {
+          "gio": "23:24:29",
+          "huong": "Tài khoản",
+          "noi_dung": "Queensland hotel pasay",
+          "link": "https://t.me/Liiim018/22047"
+        },
+        {
+          "gio": "23:24:32",
+          "huong": "Tài khoản",
+          "noi_dung": "Fast go",
+          "link": "https://t.me/Liiim018/22048"
+        },
+        {
+          "gio": "23:24:59",
+          "huong": "Nhân viên",
+          "noi_dung": "Give me time to prepare",
+          "link": "https://t.me/Liiim018/22049"
+        },
+        {
+          "gio": "23:25:41",
+          "huong": "Tài khoản",
+          "noi_dung": "You fast prepare",
+          "link": "https://t.me/Liiim018/22050"
+        },
+        {
+          "gio": "23:44:48",
+          "huong": "Tài khoản",
+          "noi_dung": "On the way ?",
+          "link": "https://t.me/Liiim018/22051"
+        },
+        {
+          "gio": "23:45:45",
+          "huong": "Tài khoản",
+          "noi_dung": "Room 323",
+          "link": "https://t.me/Liiim018/22055"
+        }
+      ]
+    },
+    {
+      "ngay": "2026-12-13",
+      "ngay_vn": "13/12/2026",
+      "thang": "2026-12",
+      "code": "440",
+      "username": "@yumiii0823",
+      "ten": "440 -",
+      "dia_diem": "queensland hotel pasay",
+      "goi_dich_vu": "yuki is 2papa 3 hour already with guest",
+      "hinh_thuc": "Khách trả online",
+      "trang_thai": "Khách trả online",
+      "link": "https://t.me/yumiii0823/22180",
+      "so_tin": 103,
+      "bang_chung": [
+        {
+          "gio": "01:57:49",
+          "huong": "Tài khoản",
+          "noi_dung": "yuki is 2papa 3 hour already with guest",
+          "link": "https://t.me/yumiii0823/22180"
+        },
+        {
+          "gio": "03:20:52",
+          "huong": "Tài khoản",
+          "noi_dung": "queensland hotel pasay",
+          "link": "https://t.me/yumiii0823/22221"
+        },
+        {
+          "gio": "03:21:13",
+          "huong": "Nhân viên",
+          "noi_dung": "I need to prepare for a while",
+          "link": "https://t.me/yumiii0823/22225"
+        },
+        {
+          "gio": "03:23:07",
+          "huong": "Tài khoản",
+          "noi_dung": "1papa 1 hour ⏎  ⏎ Can massage for warming  ⏎  ⏎  ⏎ Focus blowjob ⏎  ⏎ After service collect 4K cash",
+          "link": "https://t.me/yumiii0823/22227"
+        },
+        {
+          "gio": "03:28:04",
+          "huong": "Nhân viên",
+          "noi_dung": "I book now",
+          "link": "https://t.me/yumiii0823/22230"
+        },
+        {
+          "gio": "03:32:24",
+          "huong": "Tài khoản",
+          "noi_dung": "Room 324",
+          "link": "https://t.me/yumiii0823/22233"
+        },
+        {
+          "gio": "03:36:16",
+          "huong": "Nhân viên",
+          "noi_dung": "On the way",
+          "link": "https://t.me/yumiii0823/22234"
+        },
+        {
+          "gio": "03:52:27",
+          "huong": "Tài khoản",
+          "noi_dung": "change to : 2papa 3 hours",
+          "link": "https://t.me/yumiii0823/22240"
+        }
+      ]
+    },
+    {
+      "ngay": "2026-12-13",
+      "ngay_vn": "13/12/2026",
+      "thang": "2026-12",
+      "code": "633",
+      "username": "@muning0720",
+      "ten": "633-Luna-Message me and i will reply to you",
+      "dia_diem": "queensland hotel pasay",
+      "goi_dich_vu": "1papa 1 hour ⏎ ⏎ Can massage for warming ⏎ ⏎ ⏎ Focus blowjob ⏎ ⏎ After service collect 4K cash",
+      "hinh_thuc": "Khách trả online",
+      "trang_thai": "Khách trả online",
+      "link": "https://t.me/Muning0720/482396",
+      "so_tin": 34,
+      "bang_chung": [
+        {
+          "gio": "03:18:25",
+          "huong": "Tài khoản",
+          "noi_dung": "queensland hotel pasay",
+          "link": "https://t.me/Muning0720/482396"
+        },
+        {
+          "gio": "03:20:01",
+          "huong": "Nhân viên",
+          "noi_dung": "I will just prepare",
+          "link": "https://t.me/Muning0720/482403"
+        },
+        {
+          "gio": "03:22:35",
+          "huong": "Tài khoản",
+          "noi_dung": "1papa 1 hour ⏎  ⏎ Can massage for warming  ⏎  ⏎  ⏎ Focus blowjob ⏎  ⏎ After service collect 4K cash",
+          "link": "https://t.me/Muning0720/482408"
+        },
+        {
+          "gio": "03:31:24",
+          "huong": "Tài khoản",
+          "noi_dung": "Room 260",
+          "link": "https://t.me/Muning0720/482425"
+        },
+        {
+          "gio": "03:33:38",
+          "huong": "Tài khoản",
+          "noi_dung": "on the way ?",
+          "link": "https://t.me/Muning0720/482430"
+        },
+        {
+          "gio": "03:34:21",
+          "huong": "Nhân viên",
+          "noi_dung": "Booking now",
+          "link": "https://t.me/Muning0720/482432"
+        },
+        {
+          "gio": "03:41:31",
+          "huong": "Nhân viên",
+          "noi_dung": "On the way",
+          "link": "https://t.me/Muning0720/482443"
+        },
+        {
+          "gio": "03:50:03",
+          "huong": "Nhân viên",
+          "noi_dung": "I arrived",
+          "link": "https://t.me/Muning0720/482488"
+        }
+      ]
+    },
+    {
+      "ngay": "2026-12-13",
+      "ngay_vn": "13/12/2026",
+      "thang": "2026-12",
+      "code": "802",
+      "username": "@harii0109",
+      "ten": "802 -Ha rii",
+      "dia_diem": "queensland hotel pasay",
+      "goi_dich_vu": "1papa 1 hour ⏎ ⏎ Can massage for warming ⏎ ⏎ ⏎ Focus blowjob ⏎ ⏎ After service collect 4K cash",
+      "hinh_thuc": "Khách trả online",
+      "trang_thai": "Khách trả online",
+      "link": "https://t.me/Harii0109/482397",
+      "so_tin": 35,
+      "bang_chung": [
+        {
+          "gio": "03:18:47",
+          "huong": "Tài khoản",
+          "noi_dung": "queensland hotel pasay",
+          "link": "https://t.me/Harii0109/482397"
+        },
+        {
+          "gio": "03:19:05",
+          "huong": "Nhân viên",
+          "noi_dung": "Okay boss prepare",
+          "link": "https://t.me/Harii0109/482398"
+        },
+        {
+          "gio": "03:22:50",
+          "huong": "Tài khoản",
+          "noi_dung": "1papa 1 hour ⏎  ⏎ Can massage for warming  ⏎  ⏎  ⏎ Focus blowjob ⏎  ⏎ After service collect 4K cash",
+          "link": "https://t.me/Harii0109/482409"
+        },
+        {
+          "gio": "03:31:52",
+          "huong": "Tài khoản",
+          "noi_dung": "Room 424",
+          "link": "https://t.me/Harii0109/482427"
+        },
+        {
+          "gio": "03:32:49",
+          "huong": "Tài khoản",
+          "noi_dung": "on the way yet ?",
+          "link": "https://t.me/Harii0109/482428"
+        },
+        {
+          "gio": "03:52:01",
+          "huong": "Nhân viên",
+          "noi_dung": "I’m here",
+          "link": "https://t.me/Harii0109/482497"
+        },
+        {
+          "gio": "03:52:22",
+          "huong": "Tài khoản",
+          "noi_dung": "change to : 2papa 3 hours",
+          "link": "https://t.me/Harii0109/482501"
+        },
+        {
+          "gio": "04:07:47",
+          "huong": "Tài khoản",
+          "noi_dung": "**Client already paid online **✅",
+          "link": "https://t.me/Harii0109/482528"
+        }
+      ]
+    },
+    {
+      "ngay": "2026-12-13",
+      "ngay_vn": "13/12/2026",
+      "thang": "2026-12",
+      "code": "805",
+      "username": "@liiim018",
+      "ten": "805-YUKI🍀 - không mát xa",
+      "dia_diem": "The hotel is just near shore only",
+      "goi_dich_vu": "You look 1 hour waiting already",
+      "hinh_thuc": "Thu tiền mặt",
+      "trang_thai": "Đã nhận remit",
+      "link": "https://t.me/Liiim018/22062",
+      "so_tin": 102,
+      "bang_chung": [
+        {
+          "gio": "00:04:24",
+          "huong": "Tài khoản",
+          "noi_dung": "On the way ?",
+          "link": "https://t.me/Liiim018/22062"
+        },
+        {
+          "gio": "00:04:40",
+          "huong": "Tài khoản",
+          "noi_dung": "On the way ?",
+          "link": "https://t.me/Liiim018/22064"
+        },
+        {
+          "gio": "00:06:23",
+          "huong": "Tài khoản",
+          "noi_dung": "The hotel is just near shore only",
+          "link": "https://t.me/Liiim018/22070"
+        },
+        {
+          "gio": "00:10:53",
+          "huong": "Tài khoản",
+          "noi_dung": "On the way ?",
+          "link": "https://t.me/Liiim018/22073"
+        },
+        {
+          "gio": "00:23:12",
+          "huong": "Tài khoản",
+          "noi_dung": "How much is your remit ?",
+          "link": "https://t.me/Liiim018/22099"
+        },
+        {
+          "gio": "00:24:10",
+          "huong": "Nhân viên",
+          "noi_dung": "On the way",
+          "link": "https://t.me/Liiim018/22103"
+        },
+        {
+          "gio": "00:44:17",
+          "huong": "Tài khoản",
+          "noi_dung": "Collect 4k cash  ⏎  ⏎ 1papa",
+          "link": "https://t.me/Liiim018/22144"
+        },
+        {
+          "gio": "01:04:31",
+          "huong": "Nhân viên",
+          "noi_dung": "Boss tell my guest 2 papa",
+          "link": "https://t.me/Liiim018/22149"
+        }
+      ]
+    },
+    {
+      "ngay": "2026-12-14",
+      "ngay_vn": "14/12/2026",
+      "thang": "2026-12",
+      "code": "805",
+      "username": "@liiim018",
+      "ten": "805-YUKI🍀 - không mát xa",
+      "dia_diem": "Two Maridien Tower (U/C), 1201 26th St, Taguig, 1634 Metro Manila, 菲律宾",
+      "goi_dich_vu": "1papa",
+      "hinh_thuc": "Khách trả online",
+      "trang_thai": "Khách trả online",
+      "link": "https://t.me/Liiim018/22397",
+      "so_tin": 38,
+      "bang_chung": [
+        {
+          "gio": "00:26:54",
+          "huong": "Tài khoản",
+          "noi_dung": "1papa",
+          "link": "https://t.me/Liiim018/22397"
+        },
+        {
+          "gio": "00:26:56",
+          "huong": "Tài khoản",
+          "noi_dung": "fast go",
+          "link": "https://t.me/Liiim018/22398"
+        },
+        {
+          "gio": "00:27:05",
+          "huong": "Tài khoản",
+          "noi_dung": "Two Maridien Tower (U/C), 1201 26th St, Taguig, 1634 Metro Manila, 菲律宾",
+          "link": "https://t.me/Liiim018/22399"
+        },
+        {
+          "gio": "00:27:29",
+          "huong": "Nhân viên",
+          "noi_dung": "Give me time to prepare",
+          "link": "https://t.me/Liiim018/22403"
+        },
+        {
+          "gio": "00:36:59",
+          "huong": "Tài khoản",
+          "noi_dung": "you fast go",
+          "link": "https://t.me/Liiim018/22406"
+        },
+        {
+          "gio": "00:40:26",
+          "huong": "Tài khoản",
+          "noi_dung": "on the way ?",
+          "link": "https://t.me/Liiim018/22407"
+        },
+        {
+          "gio": "00:44:39",
+          "huong": "Tài khoản",
+          "noi_dung": "fast go",
+          "link": "https://t.me/Liiim018/22412"
+        },
+        {
+          "gio": "00:48:17",
+          "huong": "Tài khoản",
+          "noi_dung": "1 papa 1 hour  ⏎  ⏎ massage first for warming ⏎  ⏎ focus blowjob ⏎  ⏎ after service collect 4k cash",
+          "link": "https://t.me/Liiim018/22415"
+        }
+      ]
+    },
+    {
+      "ngay": "2026-12-16",
+      "ngay_vn": "16/12/2026",
+      "thang": "2026-12",
+      "code": "002",
+      "username": "@izell_13",
+      "ten": "7090-002",
+      "dia_diem": "queensland hotel pasay",
+      "goi_dich_vu": "1papa",
+      "hinh_thuc": "Khách trả online",
+      "trang_thai": "Khách trả online",
+      "link": "https://t.me/izell_13/483222",
+      "so_tin": 64,
+      "bang_chung": [
+        {
+          "gio": "02:26:03",
+          "huong": "Tài khoản",
+          "noi_dung": "prepare",
+          "link": "https://t.me/izell_13/483222"
+        },
+        {
+          "gio": "02:26:49",
+          "huong": "Tài khoản",
+          "noi_dung": "queensland hotel pasay",
+          "link": "https://t.me/izell_13/483228"
+        },
+        {
+          "gio": "02:42:22",
+          "huong": "Tài khoản",
+          "noi_dung": "tell me if you are finished prepare",
+          "link": "https://t.me/izell_13/483269"
+        },
+        {
+          "gio": "02:44:13",
+          "huong": "Tài khoản",
+          "noi_dung": "1papa",
+          "link": "https://t.me/izell_13/483273"
+        },
+        {
+          "gio": "02:44:52",
+          "huong": "Nhân viên",
+          "noi_dung": "How much?",
+          "link": "https://t.me/izell_13/483276"
+        },
+        {
+          "gio": "02:49:40",
+          "huong": "Tài khoản",
+          "noi_dung": "Room 265 - Code : 291 ⏎  ⏎ **Room 266 - Code : 002** ⏎  ⏎ Room 365 - Code 385",
+          "link": "https://t.me/izell_13/483304"
+        },
+        {
+          "gio": "02:49:45",
+          "huong": "Tài khoản",
+          "noi_dung": "you go room 266",
+          "link": "https://t.me/izell_13/483305"
+        },
+        {
+          "gio": "02:55:51",
+          "huong": "Tài khoản",
+          "noi_dung": "**Room 266 - Code : 002**",
+          "link": "https://t.me/izell_13/483336"
+        }
+      ]
+    },
+    {
+      "ngay": "2026-12-16",
+      "ngay_vn": "16/12/2026",
+      "thang": "2026-12",
+      "code": "291",
+      "username": "@ayumi1444",
+      "ten": "291-Pasay-Ayumi 上次叫过了。服务可以的",
+      "dia_diem": "queensland hotel pasay",
+      "goi_dich_vu": "2papa",
+      "hinh_thuc": "Khách trả online",
+      "trang_thai": "Khách trả online",
+      "link": "https://t.me/Ayumi1444/22906",
+      "so_tin": 65,
+      "bang_chung": [
+        {
+          "gio": "02:34:12",
+          "huong": "Tài khoản",
+          "noi_dung": "prepare",
+          "link": "https://t.me/Ayumi1444/22906"
+        },
+        {
+          "gio": "02:35:02",
+          "huong": "Tài khoản",
+          "noi_dung": "queensland hotel pasay",
+          "link": "https://t.me/Ayumi1444/22910"
+        },
+        {
+          "gio": "02:35:41",
+          "huong": "Tài khoản",
+          "noi_dung": "client is on the way booking hotel",
+          "link": "https://t.me/Ayumi1444/22914"
+        },
+        {
+          "gio": "02:36:47",
+          "huong": "Tài khoản",
+          "noi_dung": "2papa",
+          "link": "https://t.me/Ayumi1444/22918"
+        },
+        {
+          "gio": "02:38:31",
+          "huong": "Tài khoản",
+          "noi_dung": "change to 1papa. He said",
+          "link": "https://t.me/Ayumi1444/22921"
+        },
+        {
+          "gio": "02:39:06",
+          "huong": "Nhân viên",
+          "noi_dung": "I’m here friend",
+          "link": "https://t.me/Ayumi1444/22926"
+        },
+        {
+          "gio": "02:49:48",
+          "huong": "Tài khoản",
+          "noi_dung": "**Room 265 - Code : 291** ⏎  ⏎ Room 266 - Code : 002 ⏎  ⏎ Room 365 - Code 385",
+          "link": "https://t.me/Ayumi1444/22931"
+        },
+        {
+          "gio": "02:49:54",
+          "huong": "Tài khoản",
+          "noi_dung": "you go room 265",
+          "link": "https://t.me/Ayumi1444/22932"
+        }
+      ]
+    },
+    {
+      "ngay": "2026-12-16",
+      "ngay_vn": "16/12/2026",
+      "thang": "2026-12",
+      "code": "385",
+      "username": "@marj_santi",
+      "ten": "385 - brace tooth- makati - 322 recommend",
+      "dia_diem": "queensland hotel pasay",
+      "goi_dich_vu": "1 pappa 1 hour ⏎ ⏎ massage basic first before start ⏎ ⏎ focus blowjob",
+      "hinh_thuc": "Khách trả online",
+      "trang_thai": "Khách trả online",
+      "link": "https://t.me/marj_santi/483221",
+      "so_tin": 44,
+      "bang_chung": [
+        {
+          "gio": "02:25:53",
+          "huong": "Tài khoản",
+          "noi_dung": "prepare",
+          "link": "https://t.me/marj_santi/483221"
+        },
+        {
+          "gio": "02:42:15",
+          "huong": "Tài khoản",
+          "noi_dung": "tell me if you are finished prepare",
+          "link": "https://t.me/marj_santi/483268"
+        },
+        {
+          "gio": "02:44:35",
+          "huong": "Tài khoản",
+          "noi_dung": "queensland hotel pasay",
+          "link": "https://t.me/marj_santi/483275"
+        },
+        {
+          "gio": "02:49:20",
+          "huong": "Tài khoản",
+          "noi_dung": "Room 265 - Code : 291 ⏎  ⏎ Room 266 - Code : 002 ⏎  ⏎ **Room 365 - Code 385**",
+          "link": "https://t.me/marj_santi/483299"
+        },
+        {
+          "gio": "02:49:28",
+          "huong": "Tài khoản",
+          "noi_dung": "you go room 365",
+          "link": "https://t.me/marj_santi/483300"
+        },
+        {
+          "gio": "02:55:45",
+          "huong": "Tài khoản",
+          "noi_dung": "**Room 365 - Code 385**",
+          "link": "https://t.me/marj_santi/483335"
+        },
+        {
+          "gio": "03:11:35",
+          "huong": "Tài khoản",
+          "noi_dung": "1 pappa 1 hour ⏎  ⏎ massage basic first before start  ⏎  ⏎ focus blowjob",
+          "link": "https://t.me/marj_santi/483427"
+        },
+        {
+          "gio": "03:36:56",
+          "huong": "Tài khoản",
+          "noi_dung": "Client already paid online ✅",
+          "link": "https://t.me/marj_santi/483519"
+        }
+      ]
+    },
+    {
+      "ngay": "2026-12-18",
+      "ngay_vn": "18/12/2026",
+      "thang": "2026-12",
+      "code": "486",
+      "username": "@ixekial",
+      "ten": "486-trung bình -molly- 461 recommend",
+      "dia_diem": "queensland hotel pasay",
+      "goi_dich_vu": "1papa 1 hour ⏎ ⏎ Can massage for warming ⏎ ⏎ ⏎ Focus blowjob ⏎ ⏎ After service collect 4K cash",
+      "hinh_thuc": "Khách trả online",
+      "trang_thai": "Khách trả online",
+      "link": "https://t.me/ixekial/483885",
+      "so_tin": 92,
+      "bang_chung": [
+        {
+          "gio": "05:25:43",
+          "huong": "Tài khoản",
+          "noi_dung": "queensland hotel pasay",
+          "link": "https://t.me/ixekial/483885"
+        },
+        {
+          "gio": "05:26:02",
+          "huong": "Tài khoản",
+          "noi_dung": "prepare",
+          "link": "https://t.me/ixekial/483887"
+        },
+        {
+          "gio": "05:26:31",
+          "huong": "Tài khoản",
+          "noi_dung": "1papa 1 hour ⏎  ⏎ Can massage for warming  ⏎  ⏎  ⏎ Focus blowjob ⏎  ⏎ After service collect 4K cash",
+          "link": "https://t.me/ixekial/483889"
+        },
+        {
+          "gio": "05:30:43",
+          "huong": "Tài khoản",
+          "noi_dung": "fast go",
+          "link": "https://t.me/ixekial/483901"
+        },
+        {
+          "gio": "05:32:52",
+          "huong": "Tài khoản",
+          "noi_dung": "fast go",
+          "link": "https://t.me/ixekial/483908"
+        },
+        {
+          "gio": "05:38:34",
+          "huong": "Nhân viên",
+          "noi_dung": "howmuch remit",
+          "link": "https://t.me/ixekial/483922"
+        },
+        {
+          "gio": "05:44:10",
+          "huong": "Nhân viên",
+          "noi_dung": "boss we're on our way home lately and then you tell me go to queensland hotel",
+          "link": "https://t.me/ixekial/483938"
+        },
+        {
+          "gio": "06:05:35",
+          "huong": "Tài khoản",
+          "noi_dung": "**Room 345 , code : 486**",
+          "link": "https://t.me/ixekial/484000"
+        }
+      ]
+    },
+    {
+      "ngay": "2026-12-18",
+      "ngay_vn": "18/12/2026",
+      "thang": "2026-12",
+      "code": "802",
+      "username": "@harii0109",
+      "ten": "802 -Ha rii",
+      "dia_diem": "queensland hotel pasay",
+      "goi_dich_vu": "1papa 1 hour ⏎ ⏎ Can massage for warming ⏎ ⏎ ⏎ Focus blowjob ⏎ ⏎ After service collect 4K cash",
+      "hinh_thuc": "Khách trả online",
+      "trang_thai": "Khách trả online",
+      "link": "https://t.me/Harii0109/483884",
+      "so_tin": 75,
+      "bang_chung": [
+        {
+          "gio": "05:25:38",
+          "huong": "Tài khoản",
+          "noi_dung": "queensland hotel pasay",
+          "link": "https://t.me/Harii0109/483884"
+        },
+        {
+          "gio": "05:25:53",
+          "huong": "Nhân viên",
+          "noi_dung": "Okay boss prepare",
+          "link": "https://t.me/Harii0109/483886"
+        },
+        {
+          "gio": "05:26:30",
+          "huong": "Tài khoản",
+          "noi_dung": "1papa 1 hour ⏎  ⏎ Can massage for warming  ⏎  ⏎  ⏎ Focus blowjob ⏎  ⏎ After service collect 4K cash",
+          "link": "https://t.me/Harii0109/483888"
+        },
+        {
+          "gio": "05:30:48",
+          "huong": "Tài khoản",
+          "noi_dung": "fast go",
+          "link": "https://t.me/Harii0109/483902"
+        },
+        {
+          "gio": "05:32:49",
+          "huong": "Tài khoản",
+          "noi_dung": "fast go",
+          "link": "https://t.me/Harii0109/483907"
+        },
+        {
+          "gio": "05:55:25",
+          "huong": "Nhân viên",
+          "noi_dung": "I’m here",
+          "link": "https://t.me/Harii0109/483949"
+        },
+        {
+          "gio": "06:07:03",
+          "huong": "Tài khoản",
+          "noi_dung": "**1papa 1 hour ⏎  ⏎ Can massage for warming  ⏎  ⏎  ⏎ Focus blowjob ⏎  ⏎ After service collect 4K cash**",
+          "link": "https://t.me/Harii0109/484004"
+        },
+        {
+          "gio": "06:09:56",
+          "huong": "Tài khoản",
+          "noi_dung": "room 243",
+          "link": "https://t.me/Harii0109/484019"
+        }
+      ]
+    },
+    {
+      "ngay": "2026-12-18",
+      "ngay_vn": "18/12/2026",
+      "thang": "2026-12",
+      "code": "805",
+      "username": "@liiim018",
+      "ten": "805-YUKI🍀 - không mát xa",
+      "dia_diem": "queensland hotel pasay",
+      "goi_dich_vu": "1papa 1 hour ⏎ ⏎ Can massage for warming ⏎ ⏎ ⏎ Focus blowjob ⏎ ⏎ After service collect 4K cash",
+      "hinh_thuc": "Khách trả online",
+      "trang_thai": "Khách trả online",
+      "link": "https://t.me/Liiim018/23068",
+      "so_tin": 51,
+      "bang_chung": [
+        {
+          "gio": "05:25:46",
+          "huong": "Tài khoản",
+          "noi_dung": "queensland hotel pasay",
+          "link": "https://t.me/Liiim018/23068"
+        },
+        {
+          "gio": "05:25:52",
+          "huong": "Tài khoản",
+          "noi_dung": "prepare",
+          "link": "https://t.me/Liiim018/23069"
+        },
+        {
+          "gio": "05:26:37",
+          "huong": "Tài khoản",
+          "noi_dung": "1papa 1 hour ⏎  ⏎ Can massage for warming  ⏎  ⏎  ⏎ Focus blowjob ⏎  ⏎ After service collect 4K cash",
+          "link": "https://t.me/Liiim018/23070"
+        },
+        {
+          "gio": "05:27:10",
+          "huong": "Nhân viên",
+          "noi_dung": "Give me time to prepare",
+          "link": "https://t.me/Liiim018/23072"
+        },
+        {
+          "gio": "05:30:53",
+          "huong": "Tài khoản",
+          "noi_dung": "fast go",
+          "link": "https://t.me/Liiim018/23075"
+        },
+        {
+          "gio": "06:07:01",
+          "huong": "Tài khoản",
+          "noi_dung": "**1papa 1 hour ⏎  ⏎ Can massage for warming  ⏎  ⏎  ⏎ Focus blowjob ⏎  ⏎ After service collect 4K cash**",
+          "link": "https://t.me/Liiim018/23121"
+        },
+        {
+          "gio": "06:10:03",
+          "huong": "Tài khoản",
+          "noi_dung": "room 343",
+          "link": "https://t.me/Liiim018/23123"
+        },
+        {
+          "gio": "06:18:10",
+          "huong": "Tài khoản",
+          "noi_dung": "**1papa 1 hour ⏎  ⏎ Can massage for warming  ⏎  ⏎  ⏎ Focus blowjob ⏎  ⏎ After service collect 4K cash**",
+          "link": "https://t.me/Liiim018/23127"
+        }
+      ]
+    },
+    {
+      "ngay": "2026-12-19",
+      "ngay_vn": "19/12/2026",
+      "thang": "2026-12",
+      "code": "633",
+      "username": "@muning0720",
+      "ten": "633-Luna-Message me and i will reply to you",
+      "dia_diem": "Bgc one uptown Residence",
+      "goi_dich_vu": "**1papa 1 hour ⏎ ⏎ Can massage for warming ⏎ ⏎ ⏎ Focus blowjob ⏎ ⏎ After service collect 4K cash**",
+      "hinh_thuc": "Thu tiền mặt",
+      "trang_thai": "Có lệnh thu tiền mặt",
+      "link": "https://t.me/Muning0720/484432",
+      "so_tin": 4,
+      "bang_chung": [
+        {
+          "gio": "07:42:17",
+          "huong": "Tài khoản",
+          "noi_dung": "**1papa 1 hour ⏎  ⏎ Can massage for warming  ⏎  ⏎  ⏎ Focus blowjob ⏎  ⏎ After service collect 4K cash**",
+          "link": "https://t.me/Muning0720/484432"
+        },
+        {
+          "gio": "07:42:26",
+          "huong": "Tài khoản",
+          "noi_dung": "Bgc one uptown Residence",
+          "link": "https://t.me/Muning0720/484433"
+        }
+      ]
+    },
+    {
+      "ngay": "2026-12-22",
+      "ngay_vn": "22/12/2026",
+      "thang": "2026-12",
+      "code": "029",
+      "username": "@vane_1128",
+      "ten": "029-Pasay",
+      "dia_diem": "18C, East tower of one serendra, BGC",
+      "goi_dich_vu": "1papa fast go",
+      "hinh_thuc": "Thu tiền mặt",
+      "trang_thai": "Có lệnh thu tiền mặt",
+      "link": "https://t.me/vane_1128/23383",
+      "so_tin": 63,
+      "bang_chung": [
+        {
+          "gio": "21:32:43",
+          "huong": "Tài khoản",
+          "noi_dung": "Prepare",
+          "link": "https://t.me/vane_1128/23383"
+        },
+        {
+          "gio": "21:43:56",
+          "huong": "Tài khoản",
+          "noi_dung": "18C, East tower of one serendra, BGC",
+          "link": "https://t.me/vane_1128/23394"
+        },
+        {
+          "gio": "21:44:06",
+          "huong": "Tài khoản",
+          "noi_dung": "1papa fast go",
+          "link": "https://t.me/vane_1128/23395"
+        },
+        {
+          "gio": "21:44:22",
+          "huong": "Nhân viên",
+          "noi_dung": "Ok boss i prepare first",
+          "link": "https://t.me/vane_1128/23397"
+        },
+        {
+          "gio": "22:06:07",
+          "huong": "Nhân viên",
+          "noi_dung": "On the way boss 25minutes",
+          "link": "https://t.me/vane_1128/23402"
+        },
+        {
+          "gio": "22:35:46",
+          "huong": "Nhân viên",
+          "noi_dung": "Im here gate boss",
+          "link": "https://t.me/vane_1128/23416"
+        },
+        {
+          "gio": "22:40:43",
+          "huong": "Tài khoản",
+          "noi_dung": "1papa 1 hour ⏎  ⏎ **Can massage for warming  ⏎  ⏎  ⏎ Focus blowjob** ⏎  ⏎ After service collect 4K cash",
+          "link": "https://t.me/vane_1128/23428"
+        }
+      ]
+    },
+    {
+      "ngay": "2026-12-23",
+      "ngay_vn": "23/12/2026",
+      "thang": "2026-12",
+      "code": "196",
+      "username": "@dnd_88888",
+      "ten": "196-rosie",
+      "dia_diem": "Banyan tower",
+      "goi_dich_vu": "Prepare",
+      "hinh_thuc": "Chưa rõ",
+      "trang_thai": "Có ca (chưa rõ kết quả)",
+      "link": "https://t.me/dnd_88888/485832",
+      "so_tin": 63,
+      "bang_chung": [
+        {
+          "gio": "20:12:40",
+          "huong": "Tài khoản",
+          "noi_dung": "Prepare",
+          "link": "https://t.me/dnd_88888/485832"
+        },
+        {
+          "gio": "20:14:14",
+          "huong": "Tài khoản",
+          "noi_dung": "Banyan tower",
+          "link": "https://t.me/dnd_88888/485841"
+        },
+        {
+          "gio": "20:14:16",
+          "huong": "Tài khoản",
+          "noi_dung": "fast go",
+          "link": "https://t.me/dnd_88888/485842"
+        },
+        {
+          "gio": "20:14:38",
+          "huong": "Nhân viên",
+          "noi_dung": "boss need time to prepare",
+          "link": "https://t.me/dnd_88888/485844"
+        },
+        {
+          "gio": "20:41:53",
+          "huong": "Nhân viên",
+          "noi_dung": "i almost done",
+          "link": "https://t.me/dnd_88888/485868"
+        },
+        {
+          "gio": "20:49:25",
+          "huong": "Nhân viên",
+          "noi_dung": "banyan tower?",
+          "link": "https://t.me/dnd_88888/485874"
+        },
+        {
+          "gio": "20:53:35",
+          "huong": "Tài khoản",
+          "noi_dung": "On the way ?",
+          "link": "https://t.me/dnd_88888/485885"
+        },
+        {
+          "gio": "22:24:40",
+          "huong": "Nhân viên",
+          "noi_dung": "how much boss",
+          "link": "https://t.me/dnd_88888/485957"
+        }
+      ]
+    },
+    {
+      "ngay": "2026-12-23",
+      "ngay_vn": "23/12/2026",
+      "thang": "2026-12",
+      "code": "802",
+      "username": "@harii0109",
+      "ten": "802 -Ha rii",
+      "dia_diem": "Two Maridien Tower (U/C), 1201 26th St, Taguig, 1634 Metro Manila, 菲律宾",
+      "goi_dich_vu": "**1papa 1 hour** ⏎ ⏎ **Can massage for warming ** ⏎ ⏎ ⏎ **Focus blowjob** ⏎ ⏎ **After service collect 4K cash**",
+      "hinh_thuc": "Thu tiền mặt",
+      "trang_thai": "Có lệnh thu tiền mặt",
+      "link": "https://t.me/Harii0109/485804",
+      "so_tin": 35,
+      "bang_chung": [
+        {
+          "gio": "16:57:32",
+          "huong": "Tài khoản",
+          "noi_dung": "Two Maridien Tower (U/C), 1201 26th St, Taguig, 1634 Metro Manila, 菲律宾",
+          "link": "https://t.me/Harii0109/485804"
+        },
+        {
+          "gio": "21:16:00",
+          "huong": "Nhân viên",
+          "noi_dung": "I’m here boss",
+          "link": "https://t.me/Harii0109/485904"
+        },
+        {
+          "gio": "21:16:10",
+          "huong": "Tài khoản",
+          "noi_dung": "Room 2606",
+          "link": "https://t.me/Harii0109/485905"
+        },
+        {
+          "gio": "21:16:52",
+          "huong": "Tài khoản",
+          "noi_dung": "**1papa 1 hour** ⏎  ⏎ **Can massage for warming ** ⏎  ⏎  ⏎ **Focus blowjob** ⏎  ⏎ **After service collect 4K cash**",
+          "link": "https://t.me/Harii0109/485908"
+        },
+        {
+          "gio": "22:12:32",
+          "huong": "Nhân viên",
+          "noi_dung": "I’m done",
+          "link": "https://t.me/Harii0109/485932"
+        }
+      ]
+    },
+    {
+      "ngay": "2026-12-23",
+      "ngay_vn": "23/12/2026",
+      "thang": "2026-12",
+      "code": "805",
+      "username": "@liiim018",
+      "ten": "805-YUKI🍀 - không mát xa",
+      "dia_diem": "",
+      "goi_dich_vu": "1 papa 1 hour ⏎ ⏎ massage first for warming ⏎ ⏎ focus blowjob ⏎ ⏎ after service collect 4k cash",
+      "hinh_thuc": "Thu tiền mặt",
+      "trang_thai": "Có lệnh thu tiền mặt",
+      "link": "https://t.me/Liiim018/23506",
+      "so_tin": 37,
+      "bang_chung": [
+        {
+          "gio": "03:38:35",
+          "huong": "Nhân viên",
+          "noi_dung": "I prepare boss",
+          "link": "https://t.me/Liiim018/23471"
+        },
+        {
+          "gio": "11:26:17",
+          "huong": "Tài khoản",
+          "noi_dung": "prepare",
+          "link": "https://t.me/Liiim018/23506"
+        },
+        {
+          "gio": "11:27:18",
+          "huong": "Tài khoản",
+          "noi_dung": "1 papa 1 hour  ⏎  ⏎ massage first for warming ⏎  ⏎ focus blowjob ⏎  ⏎ after service collect 4k cash",
+          "link": "https://t.me/Liiim018/23508"
+        },
+        {
+          "gio": "11:27:21",
+          "huong": "Tài khoản",
+          "noi_dung": "fast go",
+          "link": "https://t.me/Liiim018/23509"
+        },
+        {
+          "gio": "11:36:16",
+          "huong": "Tài khoản",
+          "noi_dung": "you fast go",
+          "link": "https://t.me/Liiim018/23510"
+        },
+        {
+          "gio": "11:40:23",
+          "huong": "Nhân viên",
+          "noi_dung": "On the way boss",
+          "link": "https://t.me/Liiim018/23516"
+        },
+        {
+          "gio": "11:43:48",
+          "huong": "Nhân viên",
+          "noi_dung": "Boss I'm here what tower",
+          "link": "https://t.me/Liiim018/23517"
+        },
+        {
+          "gio": "12:07:32",
+          "huong": "Nhân viên",
+          "noi_dung": "Done boss",
+          "link": "https://t.me/Liiim018/23532"
+        }
+      ]
+    },
+    {
+      "ngay": "2026-12-25",
+      "ngay_vn": "25/12/2026",
+      "thang": "2026-12",
+      "code": "450",
+      "username": "@xscarchan",
+      "ten": "446- pasay-recommend",
+      "dia_diem": "18C, East tower of one serendra, BGC",
+      "goi_dich_vu": "1papa",
+      "hinh_thuc": "Thu tiền mặt",
+      "trang_thai": "Có lệnh thu tiền mặt",
+      "link": "https://t.me/xscarchan/486151",
+      "so_tin": 6,
+      "bang_chung": [
+        {
+          "gio": "23:41:53",
+          "huong": "Tài khoản",
+          "noi_dung": "prepare",
+          "link": "https://t.me/xscarchan/486151"
+        },
+        {
+          "gio": "23:41:57",
+          "huong": "Tài khoản",
+          "noi_dung": "1papa",
+          "link": "https://t.me/xscarchan/486152"
+        },
+        {
+          "gio": "23:42:09",
+          "huong": "Tài khoản",
+          "noi_dung": "18C, East tower of one serendra, BGC",
+          "link": "https://t.me/xscarchan/486154"
+        }
+      ]
+    },
+    {
+      "ngay": "2026-12-26",
+      "ngay_vn": "26/12/2026",
+      "thang": "2026-12",
+      "code": "805",
+      "username": "@liiim018",
+      "ten": "805-YUKI🍀 - không mát xa",
+      "dia_diem": "",
+      "goi_dich_vu": "2papa",
+      "hinh_thuc": "Thu tiền mặt",
+      "trang_thai": "Có lệnh thu tiền mặt",
+      "link": "https://t.me/Liiim018/23646",
+      "so_tin": 54,
+      "bang_chung": [
+        {
+          "gio": "01:21:33",
+          "huong": "Tài khoản",
+          "noi_dung": "2papa",
+          "link": "https://t.me/Liiim018/23646"
+        },
+        {
+          "gio": "01:21:35",
+          "huong": "Tài khoản",
+          "noi_dung": "fast go",
+          "link": "https://t.me/Liiim018/23647"
+        },
+        {
+          "gio": "01:30:29",
+          "huong": "Tài khoản",
+          "noi_dung": "on the way ?",
+          "link": "https://t.me/Liiim018/23651"
+        },
+        {
+          "gio": "01:47:32",
+          "huong": "Tài khoản",
+          "noi_dung": "on the way yet ?",
+          "link": "https://t.me/Liiim018/23675"
+        },
+        {
+          "gio": "01:48:26",
+          "huong": "Tài khoản",
+          "noi_dung": "**COMMISSION OF GIRLS** ⏎  ⏎ ❤️ 1papa, 1 hour , you get commission 2000 + fare go + back ( fare use motobike ) company pay ⏎  ⏎ ❤️ 2 papa,  3 hours , you get commission 3500 + fare go + back ( fare use motobike ) company",
+          "link": "https://t.me/Liiim018/23678"
+        },
+        {
+          "gio": "02:00:02",
+          "huong": "Tài khoản",
+          "noi_dung": "2papa 3 hour ⏎  ⏎ **Can massage for warming ** ⏎  ⏎  ⏎ Focus blowjob ⏎  ⏎ After service collect 7K cash  ( your commission is no change )",
+          "link": "https://t.me/Liiim018/23686"
+        },
+        {
+          "gio": "04:18:35",
+          "huong": "Nhân viên",
+          "noi_dung": "Done boss",
+          "link": "https://t.me/Liiim018/23713"
+        }
+      ]
+    },
+    {
+      "ngay": "2026-12-27",
+      "ngay_vn": "27/12/2026",
+      "thang": "2026-12",
+      "code": "002",
+      "username": "@izell_13",
+      "ten": "7090-002",
+      "dia_diem": "",
+      "goi_dich_vu": "he want 2papa, he try first 1papa",
+      "hinh_thuc": "Thu tiền mặt",
+      "trang_thai": "Có lệnh thu tiền mặt",
+      "link": "https://t.me/izell_13/486741",
+      "so_tin": 96,
+      "bang_chung": [
+        {
+          "gio": "08:41:43",
+          "huong": "Tài khoản",
+          "noi_dung": "Prepare",
+          "link": "https://t.me/izell_13/486741"
+        },
+        {
+          "gio": "08:55:16",
+          "huong": "Nhân viên",
+          "noi_dung": "Ok give me time to prepare",
+          "link": "https://t.me/izell_13/486790"
+        },
+        {
+          "gio": "09:13:36",
+          "huong": "Tài khoản",
+          "noi_dung": "are you on the way yet ?",
+          "link": "https://t.me/izell_13/486813"
+        },
+        {
+          "gio": "09:29:01",
+          "huong": "Nhân viên",
+          "noi_dung": "Im here",
+          "link": "https://t.me/izell_13/486838"
+        },
+        {
+          "gio": "09:37:05",
+          "huong": "Tài khoản",
+          "noi_dung": "he want 2papa, he try first 1papa",
+          "link": "https://t.me/izell_13/486898"
+        },
+        {
+          "gio": "09:37:16",
+          "huong": "Tài khoản",
+          "noi_dung": "try to get 2papa",
+          "link": "https://t.me/izell_13/486899"
+        },
+        {
+          "gio": "13:12:46",
+          "huong": "Nhân viên",
+          "noi_dung": "Done",
+          "link": "https://t.me/izell_13/486923"
+        },
+        {
+          "gio": "18:43:46",
+          "huong": "Nhân viên",
+          "noi_dung": "How much 12hrs?",
+          "link": "https://t.me/izell_13/486992"
+        }
+      ]
+    },
+    {
+      "ngay": "2026-12-27",
+      "ngay_vn": "27/12/2026",
+      "thang": "2026-12",
+      "code": "196",
+      "username": "@dnd_88888",
+      "ten": "196-rosie",
+      "dia_diem": "RedDoorz @ Hotel Rosemarie, Epifanio de los Santos Avenue, 22B, Pasay City, 1300, Pasay City, Metro Manila, ⏎ PHILIPPINES",
+      "goi_dich_vu": "2papa 3 hours",
+      "hinh_thuc": "Thu tiền mặt",
+      "trang_thai": "Có lệnh thu tiền mặt",
+      "link": "https://t.me/dnd_88888/486621",
+      "so_tin": 70,
+      "bang_chung": [
+        {
+          "gio": "01:10:41",
+          "huong": "Tài khoản",
+          "noi_dung": "2papa 3 hours",
+          "link": "https://t.me/dnd_88888/486621"
+        },
+        {
+          "gio": "01:10:44",
+          "huong": "Tài khoản",
+          "noi_dung": "Fast go",
+          "link": "https://t.me/dnd_88888/486622"
+        },
+        {
+          "gio": "01:39:41",
+          "huong": "Tài khoản",
+          "noi_dung": "On the way ?",
+          "link": "https://t.me/dnd_88888/486631"
+        },
+        {
+          "gio": "02:09:17",
+          "huong": "Tài khoản",
+          "noi_dung": "2papa 3 hours ⏎  ⏎ After service collect 7k cash ⏎  ⏎ If client ask your contact : say not allow , to avoid be fired.",
+          "link": "https://t.me/dnd_88888/486655"
+        },
+        {
+          "gio": "02:13:41",
+          "huong": "Nhân viên",
+          "noi_dung": "what tower boss?",
+          "link": "https://t.me/dnd_88888/486656"
+        },
+        {
+          "gio": "02:23:07",
+          "huong": "Tài khoản",
+          "noi_dung": "Checklist  ⏎  ⏎ 1,  2papa 3 hours ⏎  ⏎ 2, After service collect 7k cash ⏎  ⏎ 3, **If client ask your contact : say not allow , to avoid be fired.**",
+          "link": "https://t.me/dnd_88888/486665"
+        },
+        {
+          "gio": "05:29:19",
+          "huong": "Nhân viên",
+          "noi_dung": "done boss",
+          "link": "https://t.me/dnd_88888/486666"
+        },
+        {
+          "gio": "11:51:52",
+          "huong": "Nhân viên",
+          "noi_dung": "how much",
+          "link": "https://t.me/dnd_88888/486914"
+        }
+      ]
+    },
+    {
+      "ngay": "2026-12-27",
+      "ngay_vn": "27/12/2026",
+      "thang": "2026-12",
+      "code": "375",
+      "username": "@mayyyyyyex",
+      "ten": "375-mập đổi - đổi 2 nhát - tatuig",
+      "dia_diem": "RedDoorz @ Hotel Rosemarie, Epifanio de los Santos Avenue, 22B, Pasay City, 1300, Pasay City, Metro Manila, ⏎ PHILIPPINES",
+      "goi_dich_vu": "can 12 hours ?",
+      "hinh_thuc": "Thu tiền mặt",
+      "trang_thai": "Có lệnh thu tiền mặt",
+      "link": "https://t.me/mayyyyyyex/486964",
+      "so_tin": 25,
+      "bang_chung": [
+        {
+          "gio": "18:21:38",
+          "huong": "Tài khoản",
+          "noi_dung": "prepare",
+          "link": "https://t.me/mayyyyyyex/486964"
+        },
+        {
+          "gio": "18:22:46",
+          "huong": "Tài khoản",
+          "noi_dung": "fast go",
+          "link": "https://t.me/mayyyyyyex/486970"
+        },
+        {
+          "gio": "18:23:02",
+          "huong": "Tài khoản",
+          "noi_dung": "RedDoorz @ Hotel Rosemarie, Epifanio de los Santos Avenue, 22B, Pasay City, 1300, Pasay City, Metro Manila, ⏎ PHILIPPINES",
+          "link": "https://t.me/mayyyyyyex/486973"
+        },
+        {
+          "gio": "18:24:43",
+          "huong": "Nhân viên",
+          "noi_dung": "i prepare na",
+          "link": "https://t.me/mayyyyyyex/486982"
+        }
+      ]
+    }
+  ],
+  "chuyen_tien": [
+    {
+      "ngay": "2026-11-30",
+      "ngay_vn": "30/11/2026",
+      "thang": "2026-11",
+      "code": "402",
+      "username": "@akhera02",
+      "ten": "542-402",
+      "so_tien": 1000,
+      "hinh_thuc": "GCash 30/11/2026 16:49",
+      "link": "https://t.me/akhera02/480194"
+    },
+    {
+      "ngay": "2026-12-05",
+      "ngay_vn": "05/12/2026",
+      "thang": "2026-12",
+      "code": "196",
+      "username": "@dnd_88888",
+      "ten": "196-rosie",
+      "so_tien": 1000,
+      "hinh_thuc": "Pay&Go 05/12/2026 20:16",
+      "link": "https://t.me/dnd_88888/480829"
+    },
+    {
+      "ngay": "2026-12-13",
+      "ngay_vn": "13/12/2026",
+      "thang": "2026-12",
+      "code": "805",
+      "username": "@liiim018",
+      "ten": "805-YUKI🍀 - không mát xa",
+      "so_tien": 2000,
+      "hinh_thuc": "Pay&Go 13/12/2026 03:05 + hệ thống xác nhận",
+      "link": "https://t.me/Liiim018/22219"
+    },
+    {
+      "ngay": "2026-12-23",
+      "ngay_vn": "23/12/2026",
+      "thang": "2026-12",
+      "code": "805",
+      "username": "@liiim018",
+      "ten": "805-YUKI🍀 - không mát xa",
+      "so_tien": 1000,
+      "hinh_thuc": "Pay&Go 23/12/2026 12:22",
+      "link": "https://t.me/Liiim018/23536"
+    },
+    {
+      "ngay": "2026-12-23",
+      "ngay_vn": "23/12/2026",
+      "thang": "2026-12",
+      "code": "029",
+      "username": "@vane_1128",
+      "ten": "029-Pasay",
+      "so_tien": 1000,
+      "hinh_thuc": "GCash 23/12/2026 00:25",
+      "link": "https://t.me/vane_1128/23452"
+    },
+    {
+      "ngay": "2026-12-24",
+      "ngay_vn": "24/12/2026",
+      "thang": "2026-12",
+      "code": "196",
+      "username": "@dnd_88888",
+      "ten": "196-rosie",
+      "so_tien": 1000,
+      "hinh_thuc": "InstaPay 24/12/2026 14:55",
+      "link": "https://t.me/dnd_88888/485981"
+    },
+    {
+      "ngay": "2026-12-26",
+      "ngay_vn": "26/12/2026",
+      "thang": "2026-12",
+      "code": "805",
+      "username": "@liiim018",
+      "ten": "805-YUKI🍀 - không mát xa",
+      "so_tien": 2000,
+      "hinh_thuc": "Pay&Go 26/12/2026 04:46",
+      "link": "https://t.me/Liiim018/23721"
+    },
+    {
+      "ngay": "2026-12-27",
+      "ngay_vn": "27/12/2026",
+      "thang": "2026-12",
+      "code": "196",
+      "username": "@dnd_88888",
+      "ten": "196-rosie",
+      "so_tien": 2000,
+      "hinh_thuc": "GCash 27/12/2026 13:35",
+      "link": "https://t.me/dnd_88888/486961"
+    },
+    {
+      "ngay": "2026-12-27",
+      "ngay_vn": "27/12/2026",
+      "thang": "2026-12",
+      "code": "002",
+      "username": "@izell_13",
+      "ten": "7090-002",
+      "so_tien": 2000,
+      "hinh_thuc": "InstaPay 27/12/2026 18:52",
+      "link": "https://t.me/izell_13/487005"
+    }
+  ]
+}
