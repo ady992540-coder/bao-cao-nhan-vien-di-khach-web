@@ -1,5 +1,5 @@
 {
-  "tao_luc": "27/12/2026 22:38:31",
+  "tao_luc": "27/12/2026 23:05:08",
   "du_lieu_lay_luc": "27/12/2026 22:06:40",
   "so_ngay": 725,
   "so_thang": 24,
@@ -11,13 +11,13 @@
   "tong_hop": {
     "so_nhan_vien_trong_danh_sach": 257,
     "so_nhan_vien_di_khach": 95,
-    "so_ca_di_khach": 533,
-    "so_ca_khach_tra_online": 75,
+    "so_ca_di_khach": 532,
+    "so_ca_khach_tra_online": 74,
     "so_ca_thu_tien_mat": 169,
     "so_ca_chua_ro": 289,
-    "so_ca_cong_ty_tra_commission": 75,
+    "so_ca_cong_ty_tra_commission": 74,
     "so_ca_commission_can_tra": 67,
-    "so_ca_commission_da_tra_dau_hieu": 8,
+    "so_ca_commission_da_tra_dau_hieu": 7,
     "so_ca_nhan_vien_gui_remit": 458,
     "so_ca_remit_chua_thay_remit": 237,
     "so_ca_remit_dau_hieu": 212,
@@ -79,12 +79,12 @@
       "username": "@shy0413",
       "ten": "022- shore D",
       "link_chat": "https://t.me/shy0413",
-      "so_ca": 20,
-      "so_ca_online": 5,
+      "so_ca": 19,
+      "so_ca_online": 4,
       "so_ca_tien_mat": 2,
       "so_ca_chua_ro": 13,
       "so_ca_commission_can_tra": 4,
-      "so_ca_commission_da_tra": 1,
+      "so_ca_commission_da_tra": 0,
       "so_ca_remit_chua_thay": 9,
       "so_ca_remit_dau_hieu": 6,
       "so_ca_remit_xac_minh": 0,
@@ -3285,50 +3285,6 @@
           "huong": "Nhân viên",
           "noi_dung": "Otw",
           "link": "https://t.me/mika_o16/107148"
-        }
-      ]
-    },
-    {
-      "ngay": "2025-01-28",
-      "ngay_vn": "28/01/2025",
-      "thang": "2025-01",
-      "code": "022",
-      "username": "@shy0413",
-      "username_key": "shy0413",
-      "ten": "022- shore D",
-      "link_chat": "https://t.me/shy0413",
-      "dia_diem": "",
-      "goi_dich_vu": "all is cash",
-      "hinh_thuc": "Khách trả online",
-      "nghia_vu": "Công ty trả commission",
-      "trang_thai": "Có dấu hiệu đã trả commission",
-      "online": true,
-      "link": "https://t.me/shy0413/115730",
-      "so_tin": 148,
-      "bang_chung": [
-        {
-          "gio": "07:16:45",
-          "huong": "Tài khoản",
-          "noi_dung": "Pay remit",
-          "link": "https://t.me/shy0413/115730"
-        },
-        {
-          "gio": "07:18:05",
-          "huong": "Tài khoản",
-          "noi_dung": "Remit",
-          "link": "https://t.me/shy0413/115733"
-        },
-        {
-          "gio": "07:18:54",
-          "huong": "Nhân viên",
-          "noi_dung": "yes don't worry I pay my remit",
-          "link": "https://t.me/shy0413/115738"
-        },
-        {
-          "gio": "07:20:30",
-          "huong": "Tài khoản",
-          "noi_dung": "You send remit",
-          "link": "https://t.me/shy0413/115741"
         }
       ]
     },
@@ -24036,12 +23992,12 @@
       "thang_vn": "01/2025",
       "tu_ngay": "2025-01-01",
       "den_ngay": "2025-01-31",
-      "so_ca": 32,
-      "so_ca_online": 2,
+      "so_ca": 31,
+      "so_ca_online": 1,
       "so_ca_tien_mat": 10,
       "so_ca_chua_ro": 20,
       "so_ca_commission_can_tra": 0,
-      "so_ca_commission_da_tra": 2,
+      "so_ca_commission_da_tra": 1,
       "so_ca_remit_chua_thay": 12,
       "so_ca_remit_dau_hieu": 18,
       "so_ca_remit_xac_minh": 0,
