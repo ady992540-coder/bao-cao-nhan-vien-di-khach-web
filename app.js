@@ -1,4 +1,4 @@
-/* Báo cáo nhân viên đi khách & remit/commission từ 01/2025 — JS thuần */
+/* Báo cáo remit & commission theo dấu hiệu chat CSKH — JS thuần */
 (function () {
   "use strict";
 
@@ -6,29 +6,18 @@
 
   const DS_TRANG_THAI_TONG_QUAN = [
     { value: "tat-ca", label: "Tất cả nhân viên" },
-    { value: "cong-ty-can-tra-commission", label: "🟣 Công ty cần trả commission" },
-    { value: "nhan-vien-chua-thay-remit", label: "🟡 Nhân viên chưa thấy remit" },
-    { value: "co-dau-hieu-da-tra-commission", label: "🟢 Có dấu hiệu đã trả commission" },
-    { value: "co-dau-hieu-da-gui-remit", label: "🔵 Có dấu hiệu đã gửi remit" },
+    { value: "cho-remit", label: "🔴 Còn remit chưa có ảnh" },
+    { value: "cho-commission", label: "🔴 Còn commission chưa có ảnh" },
+    { value: "can-kiem-tra", label: "🟡 Còn ảnh chưa rõ số tiền" },
+    { value: "du-anh", label: "🟢 Đã đủ ảnh bằng chứng" },
   ];
-  const DS_TRANG_THAI_CA = [
-    { value: "tat-ca", label: "Tất cả ca" },
-    { value: "Cần trả commission", label: "🟣 Cần trả commission" },
-    { value: "Có dấu hiệu đã trả commission", label: "🟢 Có dấu hiệu đã trả commission" },
-    { value: "Chưa thấy dấu hiệu remit", label: "🟡 Chưa thấy dấu hiệu remit" },
-    { value: "Có dấu hiệu đã gửi remit", label: "🔵 Có dấu hiệu đã gửi remit" },
-    { value: "Đã gửi remit (xác minh)", label: "🟢 Đã gửi remit (xác minh)" },
-  ];
-  const DS_TRANG_THAI_COMMISSION = [
-    { value: "tat-ca", label: "Tất cả ca online" },
-    { value: "Cần trả commission", label: "🟣 Cần trả commission" },
-    { value: "Có dấu hiệu đã trả commission", label: "🟢 Có dấu hiệu đã trả commission" },
-  ];
-  const DS_TRANG_THAI_REMIT = [
-    { value: "tat-ca", label: "Tất cả ca không online" },
-    { value: "Chưa thấy dấu hiệu remit", label: "🟡 Chưa thấy dấu hiệu remit" },
-    { value: "Có dấu hiệu đã gửi remit", label: "🔵 Có dấu hiệu đã gửi remit" },
-    { value: "Đã gửi remit (xác minh)", label: "🟢 Đã gửi remit (xác minh)" },
+  const DS_TRANG_THAI_SU_KIEN = [
+    { value: "tat-ca", label: "Tất cả trạng thái" },
+    { value: "Đã gửi (có ảnh tiền)", label: "🟢 Đã gửi (có ảnh tiền)" },
+    { value: "Đã trả (có ảnh tiền)", label: "🟢 Đã trả (có ảnh tiền)" },
+    { value: "Có ảnh – chưa rõ số tiền", label: "🟡 Có ảnh – chưa rõ số tiền" },
+    { value: "Chưa gửi (chưa có ảnh)", label: "🔴 Chưa gửi (chưa có ảnh)" },
+    { value: "Chưa trả (chưa có ảnh)", label: "🔴 Chưa trả (chưa có ảnh)" },
   ];
   const DS_TAT_CA = [{ value: "tat-ca", label: "Tất cả" }];
 
@@ -98,205 +87,179 @@
     return boDau(thay).includes(loc.tim);
   }
 
-  function locCaTheoNgayTim(loc) {
-    return (duLieu.ca_di_khach || []).filter((c) =>
-      trongKhoang(c.ngay, loc) &&
+  function locSuKien(loc) {
+    return (duLieu.su_kien || []).filter((s) =>
+      trongKhoang(s.ngay, loc) &&
       chuaTim([
-        c.code, c.username, c.ten, c.dia_diem, c.goi_dich_vu,
-        c.hinh_thuc, c.nghia_vu, c.trang_thai, c.ngay_vn,
+        s.code, s.username, s.ten, s.so_lien_quan, s.noi_dung_moc,
+        s.trang_thai, s.chat_luong_anh, s.ghi_chu, s.ngu_canh, s.loai,
+        s.ngay_vn, s.gio, s.so_tien,
       ].join(" "), loc)
     );
   }
 
-  function locTienTheoNgayTim(loc) {
-    return (duLieu.chuyen_tien || []).filter((t) =>
-      trongKhoang(t.ngay, loc) &&
-      chuaTim([t.code, t.username, t.ten, t.hinh_thuc, t.nguon,
-        t.ngay_vn, t.so_tien].join(" "), loc)
-    );
-  }
-
-  function linkChat(username) {
-    const u = String(username || "").replace(/^@/, "").trim();
-    if (!u || String(username).startsWith("ID:")) return "";
-    return "https://t.me/" + encodeURIComponent(u);
-  }
-
-  function tenHienThi(c) {
-    const nv = (duLieu.nhan_vien || []).find(
-      (x) => String(x.username || "").toLowerCase() === String(c.username || "").toLowerCase()
-    );
-    return (nv && nv.ten) || c.ten || "";
-  }
-
-  function badgeHinhThuc(ht) {
-    const s = boDau(ht);
-    if (s.includes("online")) return "badge-xanh-duong";
-    if (s.includes("tien mat")) return "badge-vang";
-    return "badge-tim";
-  }
-
-  function badgeNghiaVu(nv) {
-    return boDau(nv).includes("commission") ? "badge-tim" : "badge-vang";
-  }
-
-  function badgeTrangThai(tt) {
-    if (tt === "Cần trả commission") return "badge-vang";
-    if (tt === "Có dấu hiệu đã trả commission") return "badge-xanh";
-    if (tt === "Chưa thấy dấu hiệu remit") return "badge-vang";
-    if (tt === "Có dấu hiệu đã gửi remit") return "badge-xanh-duong";
-    if (tt === "Đã gửi remit (xác minh)") return "badge-xanh";
-    return "badge-xanh-duong";
-  }
-
-  function sapXepDanhSach(ds, loc, kieu) {
+  function sapXepDanhSach(ds, loc) {
     const sx = loc.sapXep;
     const out = ds.slice();
     out.sort((a, b) => {
       if (sx === "ten-az") {
-        return String(a.ten || "").localeCompare(String(b.ten || ""), "vi");
+        return String(a.ten || a.username || "").localeCompare(
+          String(b.ten || b.username || ""), "vi");
       }
-      if (sx === "tien-giam" && typeof a.so_tien === "number") {
-        return b.so_tien - a.so_tien;
+      if (sx === "tien-giam") {
+        return Number(b.so_tien || 0) - Number(a.so_tien || 0);
       }
       if (sx === "ngay-cu") {
-        return String(a.ngay || a.thang || "").localeCompare(String(b.ngay || b.thang || ""));
+        return String(a.thoi_gian || "").localeCompare(
+          String(b.thoi_gian || ""));
       }
-      return String(b.ngay || b.thang || "").localeCompare(String(a.ngay || a.thang || ""));
+      return String(b.thoi_gian || "").localeCompare(
+        String(a.thoi_gian || ""));
     });
     return out;
   }
 
-  function tongHopNhanVien(caList, tienList, loc) {
+  function badgeLoai(loai) {
+    return loai === "remit" ? "badge-vang" : "badge-tim";
+  }
+
+  function tenLoai(loai) {
+    return loai === "remit" ? "Nhân viên gửi remit" : "Công ty gửi commission";
+  }
+
+  function badgeTrangThai(tt) {
+    const s = String(tt || "");
+    if (s.includes("Đã gửi") || s.includes("Đã trả")) return "badge-xanh";
+    if (s.includes("chưa rõ")) return "badge-vang";
+    if (s.includes("Chưa gửi") || s.includes("Chưa trả")) return "badge-do";
+    return "badge-xanh-duong";
+  }
+
+  function badgeChatLuong(cl) {
+    const s = String(cl || "");
+    if (s === "Ảnh có số tiền") return "badge-xanh";
+    if (s.includes("chưa rõ")) return "badge-vang";
+    if (s === "Chưa có ảnh") return "badge-do";
+    return "badge-xanh-duong";
+  }
+
+  function tongHopNhanVien(dsSuKien) {
     const map = new Map();
-    (caList || []).forEach((c) => {
-      const khoa = String(c.username || "").toLowerCase();
+    (dsSuKien || []).forEach((s) => {
+      const khoa = String(s.username || "").toLowerCase();
       if (!map.has(khoa)) {
-        const nv = (duLieu.nhan_vien || []).find(
-          (x) => String(x.username || "").toLowerCase() === khoa
-        ) || {};
         map.set(khoa, {
-          code: nv.code || c.code || "",
-          username: nv.username || c.username || "",
-          ten: nv.ten || c.ten || "",
-          link_chat: nv.link_chat || linkChat(c.username),
-          so_ca: 0, so_ca_online: 0, so_ca_remit: 0,
-          so_commission_can_tra: 0, so_commission_da_tra: 0,
-          so_remit_chua: 0, so_remit_dau_hieu: 0, so_remit_xac_minh: 0,
-          ngay_di_iso: "", ngay_di: "",
-          tong_tien: 0, so_lan: 0,
-          ngay_chuyen_iso: "", ngay_chuyen: "",
+          code: s.code || "",
+          username: s.username || "",
+          ten: s.ten || "",
+          link_chat: s.link_chat || "",
+          so_su_kien: 0,
+          so_remit: 0, so_remit_co_anh: 0, so_remit_chua_anh: 0,
+          so_commission: 0, so_commission_co_anh: 0,
+          so_commission_chua_anh: 0, so_anh_chua_ro: 0,
+          tong_tien_anh_remit: 0, tong_tien_anh_commission: 0,
+          ngay_gan_nhat: "", ngay_gan_nhat_iso: "",
         });
       }
       const nv = map.get(khoa);
-      if (!nv.code && c.code) nv.code = c.code;
-      if (!nv.ten) nv.ten = tenHienThi(c);
-      nv.so_ca += 1;
-      if (c.online) {
-        nv.so_ca_online += 1;
-        if (c.trang_thai === "Cần trả commission") nv.so_commission_can_tra += 1;
-        else if (c.trang_thai === "Có dấu hiệu đã trả commission") nv.so_commission_da_tra += 1;
+      if (!nv.code && s.code) nv.code = s.code;
+      if (!nv.ten && s.ten) nv.ten = s.ten;
+      if (!nv.link_chat && s.link_chat) nv.link_chat = s.link_chat;
+      nv.so_su_kien += 1;
+      if (s.loai === "remit") {
+        nv.so_remit += 1;
+        if (s.co_anh_tien) {
+          nv.so_remit_co_anh += 1;
+          nv.tong_tien_anh_remit += Number(s.so_tien || 0);
+        } else if (!s.co_anh) {
+          nv.so_remit_chua_anh += 1;
+        }
       } else {
-        nv.so_ca_remit += 1;
-        if (c.trang_thai === "Chưa thấy dấu hiệu remit") nv.so_remit_chua += 1;
-        else if (c.trang_thai === "Có dấu hiệu đã gửi remit") nv.so_remit_dau_hieu += 1;
-        else if (c.trang_thai === "Đã gửi remit (xác minh)") nv.so_remit_xac_minh += 1;
+        nv.so_commission += 1;
+        if (s.co_anh_tien) {
+          nv.so_commission_co_anh += 1;
+          nv.tong_tien_anh_commission += Number(s.so_tien || 0);
+        } else if (!s.co_anh) {
+          nv.so_commission_chua_anh += 1;
+        }
       }
-      if (!nv.ngay_di_iso || c.ngay > nv.ngay_di_iso) {
-        nv.ngay_di_iso = c.ngay;
-        nv.ngay_di = c.ngay_vn || dinhDangNgay(c.ngay);
-      }
-    });
-
-    (tienList || []).forEach((t) => {
-      const khoa = String(t.username || "").toLowerCase();
-      if (!map.has(khoa)) {
-        const nv = (duLieu.nhan_vien || []).find(
-          (x) => String(x.username || "").toLowerCase() === khoa
-        ) || {};
-        map.set(khoa, {
-          code: nv.code || t.code || "",
-          username: nv.username || t.username || "",
-          ten: nv.ten || t.ten || "",
-          link_chat: nv.link_chat || linkChat(t.username),
-          so_ca: 0, so_ca_online: 0, so_ca_remit: 0,
-          so_commission_can_tra: 0, so_commission_da_tra: 0,
-          so_remit_chua: 0, so_remit_dau_hieu: 0, so_remit_xac_minh: 0,
-          ngay_di_iso: "", ngay_di: "",
-          tong_tien: 0, so_lan: 0,
-          ngay_chuyen_iso: "", ngay_chuyen: "",
-        });
-      }
-      const nv = map.get(khoa);
-      if (!nv.code && t.code) nv.code = t.code;
-      if (!nv.ten && t.ten) nv.ten = t.ten;
-      nv.tong_tien += Number(t.so_tien || 0);
-      nv.so_lan += 1;
-      if (!nv.ngay_chuyen_iso || t.ngay > nv.ngay_chuyen_iso) {
-        nv.ngay_chuyen_iso = t.ngay;
-        nv.ngay_chuyen = t.ngay_vn || dinhDangNgay(t.ngay);
+      if (s.co_anh && !s.co_anh_tien) nv.so_anh_chua_ro += 1;
+      if (!nv.ngay_gan_nhat_iso || s.ngay > nv.ngay_gan_nhat_iso) {
+        nv.ngay_gan_nhat_iso = s.ngay;
+        nv.ngay_gan_nhat = s.ngay_vn || dinhDangNgay(s.ngay);
       }
     });
-
     let ds = Array.from(map.values());
     ds.forEach((nv) => {
       const can = [];
-      if (nv.so_commission_can_tra) can.push("Công ty cần trả commission");
-      if (nv.so_remit_chua) can.push("Nhân viên chưa thấy remit");
-      if (!can.length) {
-        if (nv.so_commission_da_tra) can.push("Có dấu hiệu đã trả commission");
-        if (nv.so_remit_dau_hieu || nv.so_remit_xac_minh) can.push("Có dấu hiệu đã gửi remit");
-      }
-      nv.trang_thai_tien = can.length ? can.join(" · ") : "Không có việc cần làm";
+      if (nv.so_remit_chua_anh) can.push("Còn remit chưa có ảnh");
+      if (nv.so_commission_chua_anh) can.push("Còn commission chưa có ảnh");
+      if (nv.so_anh_chua_ro) can.push("Còn ảnh chưa rõ số tiền");
+      nv.trang_thai = can.length ? can.join(" · ") : "Đã đủ ảnh bằng chứng";
+      nv.dang_cho_remit = nv.so_remit_chua_anh > 0;
+      nv.dang_cho_commission = nv.so_commission_chua_anh > 0;
+      nv.can_kiem_tra = nv.so_anh_chua_ro > 0;
+      nv.da_du_anh = !nv.dang_cho_remit && !nv.dang_cho_commission &&
+        !nv.can_kiem_tra;
       nv.ten_hien = nv.ten || nv.username;
-      nv.dang_can_commission = nv.so_commission_can_tra > 0;
-      nv.dang_can_remit = nv.so_remit_chua > 0;
-      nv.co_dau_hieu_commission = nv.so_commission_da_tra > 0;
-      nv.co_dau_hieu_remit = nv.so_remit_dau_hieu > 0 || nv.so_remit_xac_minh > 0;
-    });
-
-    const tt = loc.trangThai;
-    if (tt && tt !== "tat-ca") {
-      ds = ds.filter((nv) => {
-        if (tt === "cong-ty-can-tra-commission") return nv.dang_can_commission;
-        if (tt === "nhan-vien-chua-thay-remit") return nv.dang_can_remit;
-        if (tt === "co-dau-hieu-da-tra-commission") return nv.co_dau_hieu_commission;
-        if (tt === "co-dau-hieu-da-gui-remit") return nv.co_dau_hieu_remit;
-        return true;
-      });
-    }
-
-    const sx = loc.sapXep;
-    ds.sort((a, b) => {
-      if (sx === "tien-giam") return b.tong_tien - a.tong_tien || b.so_ca - a.so_ca;
-      if (sx === "ten-az") return a.ten_hien.localeCompare(b.ten_hien, "vi");
-      if (sx === "ngay-cu") return (a.ngay_di_iso || "").localeCompare(b.ngay_di_iso || "");
-      return (b.ngay_di_iso || "").localeCompare(a.ngay_di_iso || "") ||
-        b.so_ca - a.so_ca;
     });
     return ds;
   }
 
-  function veKPI(caList, tienList) {
-    const dsNv = tongHopNhanVien(caList, tienList, {
-      trangThai: "tat-ca", sapXep: "ngay-moi",
+  function locNhanVien(ds, loc) {
+    const tt = loc.trangThai;
+    if (tt && tt !== "tat-ca") {
+      ds = ds.filter((nv) => {
+        if (tt === "cho-remit") return nv.dang_cho_remit;
+        if (tt === "cho-commission") return nv.dang_cho_commission;
+        if (tt === "can-kiem-tra") return nv.can_kiem_tra;
+        if (tt === "du-anh") return nv.da_du_anh;
+        return true;
+      });
+    }
+    const sx = loc.sapXep;
+    ds.sort((a, b) => {
+      if (sx === "tien-giam") {
+        return (b.tong_tien_anh_remit + b.tong_tien_anh_commission) -
+          (a.tong_tien_anh_remit + a.tong_tien_anh_commission) ||
+          b.so_su_kien - a.so_su_kien;
+      }
+      if (sx === "ten-az") return a.ten_hien.localeCompare(b.ten_hien, "vi");
+      if (sx === "ngay-cu") {
+        return (a.ngay_gan_nhat_iso || "").localeCompare(
+          b.ngay_gan_nhat_iso || "");
+      }
+      return (b.ngay_gan_nhat_iso || "").localeCompare(
+        a.ngay_gan_nhat_iso || "") || b.so_su_kien - a.so_su_kien;
     });
-    const online = caList.filter((c) => c.online).length;
-    const remit = caList.length - online;
-    const commCan = caList.filter((c) => c.trang_thai === "Cần trả commission").length;
-    const commDa = caList.filter((c) => c.trang_thai === "Có dấu hiệu đã trả commission").length;
-    const remitChua = caList.filter((c) => c.trang_thai === "Chưa thấy dấu hiệu remit").length;
-    const remitDau = caList.filter((c) => c.trang_thai === "Có dấu hiệu đã gửi remit").length;
-    const remitXac = caList.filter((c) => c.trang_thai === "Đã gửi remit (xác minh)").length;
-    const tongTien = tienList.reduce((s, t) => s + Number(t.so_tien || 0), 0);
-    const soNvDaChuyen = new Set(tienList.map((t) => String(t.username || "").toLowerCase())).size;
+    return ds;
+  }
+
+  function veKPI(dsSuKien) {
+    const remit = dsSuKien.filter((s) => s.loai === "remit");
+    const comm = dsSuKien.filter((s) => s.loai === "commission");
+    const remitTien = remit.filter((s) => s.co_anh_tien);
+    const commTien = comm.filter((s) => s.co_anh_tien);
+    const chuaAnh = dsSuKien.filter((s) => !s.co_anh);
+    const anhChuaRo = dsSuKien.filter((s) => s.co_anh && !s.co_anh_tien);
+    const xacNhan = dsSuKien.filter((s) => s.co_anh_tien);
+    const tienRemit = remitTien.reduce((t, s) => t + Number(s.so_tien || 0), 0);
+    const tienComm = commTien.reduce((t, s) => t + Number(s.so_tien || 0), 0);
+    const soAnh = dsSuKien.reduce((t, s) => t + Number(s.so_anh || 0), 0);
 
     const the = [
-      ["🟠 Nhân viên đi khách", dinhDangSo(dsNv.length), "nhân viên có ca trong kỳ"],
-      ["🟠 Ca đi khách", dinhDangSo(caList.length), `online ${dinhDangSo(online)} · không online ${dinhDangSo(remit)}`],
-      ["🟣 Khách trả online → Công ty trả commission", dinhDangSo(online), `cần trả ${dinhDangSo(commCan)} · có dấu hiệu đã trả ${dinhDangSo(commDa)}`],
-      ["🟡 Không online → Nhân viên gửi remit", dinhDangSo(remit), `chưa thấy dấu hiệu ${dinhDangSo(remitChua)} · có dấu hiệu ${dinhDangSo(remitDau)} · xác minh ${dinhDangSo(remitXac)}`],
-      ["🟢 Remit đã xác minh", dinhDangTien(tongTien), `${dinhDangSo(tienList.length)} lần · ${dinhDangSo(soNvDaChuyen)} nhân viên`],
+      ["🟡 Nhân viên cần gửi remit", dinhDangSo(remit.length),
+        `có ảnh tiền ${dinhDangSo(remitTien.length)} · chưa ảnh ${dinhDangSo(remit.length - remitTien.length - remit.filter((s) => s.co_anh && !s.co_anh_tien).length)} · ảnh chưa rõ ${dinhDangSo(remit.filter((s) => s.co_anh && !s.co_anh_tien).length)}`],
+      ["🟣 Công ty cần gửi commission", dinhDangSo(comm.length),
+        `có ảnh tiền ${dinhDangSo(commTien.length)} · chưa ảnh ${dinhDangSo(comm.length - commTien.length - comm.filter((s) => s.co_anh && !s.co_anh_tien).length)} · ảnh chưa rõ ${dinhDangSo(comm.filter((s) => s.co_anh && !s.co_anh_tien).length)}`],
+      ["🟢 Có ảnh xác nhận số tiền", dinhDangSo(xacNhan.length),
+        `${dinhDangSo(soAnh)} ảnh bằng chứng đã tải`],
+      ["🔴 Chưa có ảnh", dinhDangSo(chuaAnh.length),
+        "chưa thấy ảnh sau 7 ngày"],
+      ["🟡 Ảnh chưa rõ số tiền", dinhDangSo(anhChuaRo.length),
+        "cần mở ảnh kiểm tra"],
+      ["🔵 Tiền đọc từ ảnh", dinhDangTien(tienRemit + tienComm),
+        `remit ${dinhDangSo(tienRemit)} · commission ${dinhDangSo(tienComm)}`],
     ];
     $("kpi").innerHTML = the.map(([nhan, giaTri, phu]) => `
       <div class="stat">
@@ -307,18 +270,22 @@
     `).join("");
   }
 
-  function veTongQuan(caList, tienList, loc) {
-    const ds = tongHopNhanVien(caList, tienList, loc);
+  function veTongQuan(dsSuKien, loc) {
+    let ds = tongHopNhanVien(dsSuKien);
+    ds = locNhanVien(ds, loc);
     const tbody = $("bangTongQuan").querySelector("tbody");
     if (!ds.length) {
-      tbody.innerHTML = '<tr><td colspan="13" class="trong">Không có nhân viên khớp bộ lọc.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="17" class="trong">Không có nhân viên khớp bộ lọc.</td></tr>';
       return;
     }
     tbody.innerHTML = ds.map((nv, i) => {
-      const link = nv.link_chat || linkChat(nv.username);
+      const link = nv.link_chat ||
+        (String(nv.username || "").startsWith("@")
+          ? "https://t.me/" + encodeURIComponent(nv.username.slice(1))
+          : "");
       let badge = "badge-xanh";
-      if (nv.dang_can_commission || nv.dang_can_remit) badge = "badge-vang";
-      else if (nv.co_dau_hieu_commission || nv.co_dau_hieu_remit) badge = "badge-xanh-duong";
+      if (nv.dang_cho_remit || nv.dang_cho_commission) badge = "badge-do";
+      else if (nv.can_kiem_tra) badge = "badge-vang";
       return `
         <tr>
           <td class="so">${i + 1}</td>
@@ -327,229 +294,217 @@
             ? `<a href="${thoatHtml(link)}" target="_blank" rel="noopener">${thoatHtml(nv.username)}</a>`
             : thoatHtml(nv.username || "—")}</td>
           <td>${thoatHtml(nv.ten || "—")}</td>
-          <td class="so">${dinhDangSo(nv.so_ca)}</td>
-          <td class="so">${dinhDangSo(nv.so_ca_online)}</td>
-          <td class="so">${dinhDangSo(nv.so_ca_remit)}</td>
-          <td class="so">${dinhDangSo(nv.so_commission_can_tra)}</td>
-          <td class="so">${dinhDangSo(nv.so_remit_chua)}</td>
-          <td class="so">${dinhDangSo(nv.tong_tien)}</td>
-          <td class="ten-an">${thoatHtml(nv.ngay_di || "—")}</td>
-          <td><span class="badge ${badge}">${thoatHtml(nv.trang_thai_tien)}</span></td>
-          <td><button class="btn nho" type="button" data-xem-ca="${thoatHtml(nv.username)}">Xem ca</button></td>
+          <td class="so">${dinhDangSo(nv.so_su_kien)}</td>
+          <td class="so">${dinhDangSo(nv.so_remit)}</td>
+          <td class="so">${dinhDangSo(nv.so_remit_co_anh)}</td>
+          <td class="so">${dinhDangSo(nv.so_remit_chua_anh)}</td>
+          <td class="so">${dinhDangSo(nv.so_commission)}</td>
+          <td class="so">${dinhDangSo(nv.so_commission_co_anh)}</td>
+          <td class="so">${dinhDangSo(nv.so_commission_chua_anh)}</td>
+          <td class="so">${dinhDangSo(nv.so_anh_chua_ro)}</td>
+          <td class="so">${dinhDangSo(nv.tong_tien_anh_remit)}</td>
+          <td class="so">${dinhDangSo(nv.tong_tien_anh_commission)}</td>
+          <td class="ten-an">${thoatHtml(nv.ngay_gan_nhat || "—")}</td>
+          <td><span class="badge ${badge}">${thoatHtml(nv.trang_thai)}</span></td>
+          <td><button class="btn nho" type="button" data-xem-nhanvien="${thoatHtml(nv.username)}">Xem sự kiện</button></td>
         </tr>
       `;
     }).join("");
   }
 
-  function locTheoTrangThaiCa(ds, trangThai) {
-    if (!trangThai || trangThai === "tat-ca") return ds;
-    return ds.filter((c) => c.trang_thai === trangThai);
-  }
-
-  function chiTietHtml(c) {
-    const bangChung = (c.bang_chung || []).map((b) => {
-      const nhan = b.huong === "Tài khoản" ? "Tài khoản" : "Nhân viên";
-      const lop = b.huong === "Tài khoản" ? "nhan-tk" : "nhan-nv";
-      const lienKet = b.link
-        ? ` <a href="${thoatHtml(b.link)}" target="_blank" rel="noopener">mở</a>` : "";
-      return `<li><span class="gio">${thoatHtml(b.gio || "")}</span>
-        <span class="${lop}">[${nhan}]</span> ${thoatHtml(b.noi_dung || "")}${lienKet}</li>`;
+  function chiTietHtml(s) {
+    const anh = (s.anh || []).map((a) => {
+      const lop = a.loai_anh === "Ảnh chuyển tiền" ? "nhan-tk" : "nhan-nv";
+      const tien = a.so_tien ? ` · <b>${dinhDangSo(a.so_tien)} PHP</b>` : "";
+      const pt = a.phuong_thuc ? ` · ${thoatHtml(a.phuong_thuc)}` : "";
+      const link = a.link
+        ? ` <a href="${thoatHtml(a.link)}" target="_blank" rel="noopener">mở ảnh</a>` : "";
+      const cap = a.caption ? ` · ${thoatHtml(a.caption)}` : "";
+      return `<li><span class="gio">${thoatHtml(a.gio || a.thoi_gian || "")}</span>
+        <span class="${lop}">[${thoatHtml(a.loai_anh || "Ảnh")}]</span>${tien}${pt}${cap}
+        ${a.trich_doan ? `<div class="gio">OCR: ${thoatHtml(a.trich_doan)}</div>` : ""}${link}</li>`;
     }).join("");
-    return bangChung
-      ? `<ol class="ds-bang-chung">${bangChung}</ol>`
-      : '<span class="ghi-chu">Không có tin nhắn bằng chứng chi tiết.</span>';
+    const moc = `<div class="gio">Nội dung mốc: ${thoatHtml(s.noi_dung_moc || "")}</div>`;
+    const nguCanh = s.ngu_canh
+      ? `<div class="gio">Ngữ cảnh: ${thoatHtml(s.ngu_canh)}</div>` : "";
+    return `${moc}${nguCanh}${anh
+      ? `<ol class="ds-bang-chung">${anh}</ol>`
+      : '<span class="ghi-chu">Chưa có ảnh bằng chứng sau mốc.</span>'}`;
   }
 
-  function veBangCa(tbodyId, ds, loc, cotNghiaVu) {
-    ds = locTheoTrangThaiCa(ds, loc.trangThai);
-    ds = sapXepDanhSach(ds, loc, "ca");
+  function veBangSuKien(tbodyId, ds, loc, locTrangThai = true) {
+    ds = sapXepDanhSach(ds, loc);
+    if (locTrangThai && loc.trangThai && loc.trangThai !== "tat-ca") {
+      ds = ds.filter((s) => s.trang_thai === loc.trangThai);
+    }
     const tbody = $(tbodyId).querySelector("tbody");
-    const colspan = cotNghiaVu ? 11 : 9;
+    const colspan = 13;
     if (!ds.length) {
-      tbody.innerHTML = `<tr><td colspan="${colspan}" class="trong">Không có ca khớp bộ lọc.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="${colspan}" class="trong">Không có sự kiện khớp bộ lọc.</td></tr>`;
       return;
     }
     const rows = [];
-    ds.forEach((c, i) => {
-      const link = c.link || "";
-      const cot = [];
-      cot.push(`<td class="ten-an">${thoatHtml(c.ngay_vn || dinhDangNgay(c.ngay))}</td>`);
-      cot.push(`<td class="ten-an">${thoatHtml(c.code || "—")}</td>`);
-      cot.push(`<td class="ten-an">${thoatHtml(c.username || "—")}</td>`);
-      cot.push(`<td>${thoatHtml(c.ten || tenHienThi(c) || "—")}</td>`);
-      cot.push(`<td><div class="mo-ta" title="${thoatHtml(c.dia_diem || "")}">${thoatHtml(c.dia_diem || "—")}</div></td>`);
-      cot.push(`<td><div class="mo-ta" title="${thoatHtml(c.goi_dich_vu || "")}">${thoatHtml(c.goi_dich_vu || "—")}</div></td>`);
-      if (cotNghiaVu) {
-        cot.push(`<td><span class="badge ${badgeHinhThuc(c.hinh_thuc)}">${thoatHtml(c.hinh_thuc || "—")}</span></td>`);
-        cot.push(`<td><span class="badge ${badgeNghiaVu(c.nghia_vu)}">${thoatHtml(c.nghia_vu || "—")}</span></td>`);
-      }
-      cot.push(`<td><span class="badge ${badgeTrangThai(c.trang_thai)}">${thoatHtml(c.trang_thai || "—")}</span></td>`);
-      cot.push(`<td>${link
-        ? `<a href="${thoatHtml(link)}" target="_blank" rel="noopener">Mở tin</a>` : "—"}</td>`);
-      cot.push(`<td><button class="btn nho btn-chi-tiet" type="button" data-bang="${tbodyId}" data-chi-tiet="${i}" aria-expanded="false">▸ Chi tiết</button></td>`);
-      rows.push(`<tr>${cot.join("")}</tr>`);
-      rows.push(`<tr class="chi-tiet" data-chi-tiet-row="${tbodyId}-${i}" hidden><td colspan="${colspan}">${chiTietHtml(c)}</td></tr>`);
+    ds.forEach((s, i) => {
+      const linkChat = s.link_chat ||
+        (String(s.username || "").startsWith("@")
+          ? "https://t.me/" + encodeURIComponent(s.username.slice(1))
+          : "");
+      const uHtml = linkChat
+        ? `<a href="${thoatHtml(linkChat)}" target="_blank" rel="noopener">${thoatHtml(s.username || "—")}</a>`
+        : thoatHtml(s.username || "—");
+      const mocHtml = s.link_moc
+        ? `<a href="${thoatHtml(s.link_moc)}" target="_blank" rel="noopener">Mở tin</a>` : "—";
+      rows.push(`<tr>
+        <td class="ten-an">${thoatHtml(s.ngay_vn || dinhDangNgay(s.ngay))}</td>
+        <td class="ten-an">${thoatHtml(s.gio || "")}</td>
+        <td><span class="badge ${badgeLoai(s.loai)}">${thoatHtml(tenLoai(s.loai))}</span></td>
+        <td class="ten-an">${thoatHtml(s.code || "—")}</td>
+        <td class="ten-an">${uHtml}</td>
+        <td>${thoatHtml(s.ten || "—")}</td>
+        <td class="ten-an">${thoatHtml(s.so_lien_quan || "—")}</td>
+        <td><span class="badge ${badgeTrangThai(s.trang_thai)}">${thoatHtml(s.trang_thai || "—")}</span></td>
+        <td><span class="badge ${badgeChatLuong(s.chat_luong_anh)}">${thoatHtml(s.chat_luong_anh || "—")}</span>
+          <span class="gio"> ${dinhDangSo(s.so_anh)} ảnh</span></td>
+        <td class="so">${s.so_tien ? dinhDangSo(s.so_tien) : "—"}</td>
+        <td><div class="mo-ta" title="${thoatHtml(s.ghi_chu || "")}">${thoatHtml(s.ghi_chu || "—")}</div></td>
+        <td>${mocHtml}</td>
+        <td><button class="btn nho btn-chi-tiet" type="button" data-bang="${tbodyId}" data-chi-tiet="${i}" aria-expanded="false">▸ Chi tiết</button></td>
+      </tr>`);
+      rows.push(`<tr class="chi-tiet" data-chi-tiet-row="${tbodyId}-${i}" hidden><td colspan="${colspan}">${chiTietHtml(s)}</td></tr>`);
     });
     tbody.innerHTML = rows.join("");
   }
 
-  function veTien(tienList, loc) {
-    const ds = sapXepDanhSach(tienList, loc, "tien");
-    const tbody = $("bangTien").querySelector("tbody");
+  function veXacNhan(ds, loc) {
+    ds = sapXepDanhSach(ds, loc);
+    const tbody = $("bangXacNhan").querySelector("tbody");
     if (!ds.length) {
-      tbody.innerHTML = '<tr><td colspan="8" class="trong">Không có remit xác minh nào khớp bộ lọc.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="11" class="trong">Không có sự kiện đã xác nhận qua ảnh.</td></tr>';
       return;
     }
-    tbody.innerHTML = ds.map((t) => `
+    tbody.innerHTML = ds.map((s) => {
+      const a = (s.anh || []).find((x) =>
+        Number(x.so_tien || 0) > 0 && x.loai_anh === "Ảnh chuyển tiền") ||
+        (s.anh || [])[0] || {};
+      return `
       <tr>
-        <td class="ten-an">${thoatHtml(t.ngay_vn || dinhDangNgay(t.ngay))}</td>
-        <td class="ten-an">${thoatHtml(t.code || "—")}</td>
-        <td class="ten-an">${thoatHtml(t.username || "—")}</td>
-        <td>${thoatHtml(t.ten || "—")}</td>
-        <td class="so">${dinhDangSo(t.so_tien)}</td>
-        <td>${thoatHtml(t.hinh_thuc || "—")}</td>
-        <td>${thoatHtml(t.nguon || "—")}</td>
-        <td>${t.link
-          ? `<a href="${thoatHtml(t.link)}" target="_blank" rel="noopener">Mở biên lai</a>` : "—"}</td>
+        <td class="ten-an">${thoatHtml(s.ngay_vn || dinhDangNgay(s.ngay))}</td>
+        <td class="ten-an">${thoatHtml(s.gio || "")}</td>
+        <td><span class="badge ${badgeLoai(s.loai)}">${thoatHtml(tenLoai(s.loai))}</span></td>
+        <td class="ten-an">${thoatHtml(s.code || "—")}</td>
+        <td class="ten-an">${thoatHtml(s.username || "—")}</td>
+        <td>${thoatHtml(s.ten || "—")}</td>
+        <td class="so">${dinhDangSo(s.so_tien)}</td>
+        <td>${thoatHtml(a.phuong_thuc || "—")}</td>
+        <td><div class="mo-ta" title="${thoatHtml(a.trich_doan || "")}">${thoatHtml(a.trich_doan || "—")}</div></td>
+        <td>${s.link_anh
+          ? `<a href="${thoatHtml(s.link_anh)}" target="_blank" rel="noopener">Mở ảnh</a>` : "—"}</td>
+        <td>${s.link_moc
+          ? `<a href="${thoatHtml(s.link_moc)}" target="_blank" rel="noopener">Mở tin</a>` : "—"}</td>
       </tr>
-    `).join("");
+    `;
+    }).join("");
   }
 
-  function gomTheoNgay(caList, tienList) {
-    const map = new Map();
-    function lay(ngay) {
-      if (!map.has(ngay)) {
-        map.set(ngay, {
-          ngay, ngay_vn: dinhDangNgay(ngay), so_ca: 0, so_online: 0,
-          so_remit: 0, comm_can: 0, remit_chua: 0, remit_xac: 0, so_tien: 0,
-        });
-      }
-      return map.get(ngay);
-    }
-    caList.forEach((c) => {
-      const d = lay(c.ngay);
-      d.so_ca += 1;
-      if (c.online) d.so_online += 1; else d.so_remit += 1;
-      if (c.trang_thai === "Cần trả commission") d.comm_can += 1;
-      if (c.trang_thai === "Chưa thấy dấu hiệu remit") d.remit_chua += 1;
-      if (c.trang_thai === "Đã gửi remit (xác minh)") d.remit_xac += 1;
-    });
-    tienList.forEach((t) => {
-      const d = lay(t.ngay);
-      d.so_tien += Number(t.so_tien || 0);
-    });
-    return Array.from(map.values());
-  }
-
-  function gomTheoThang(caList, tienList) {
+  function veTheoThang(ds, loc) {
     const map = new Map();
     function lay(thang) {
       if (!map.has(thang)) {
         map.set(thang, {
-          thang, so_ca: 0, so_online: 0, so_remit: 0, comm_can: 0,
-          remit_chua: 0, remit_xac: 0, so_lan: 0, so_tien: 0,
+          thang, so_remit: 0, remit_tien: 0, remit_chua: 0,
+          so_commission: 0, comm_tien: 0, comm_chua: 0,
+          anh_chua_ro: 0, tien_remit: 0, tien_comm: 0, users: new Set(),
         });
       }
       return map.get(thang);
     }
-    caList.forEach((c) => {
-      const m = lay(String(c.ngay).slice(0, 7));
-      m.so_ca += 1;
-      if (c.online) m.so_online += 1; else m.so_remit += 1;
-      if (c.trang_thai === "Cần trả commission") m.comm_can += 1;
-      if (c.trang_thai === "Chưa thấy dấu hiệu remit") m.remit_chua += 1;
-      if (c.trang_thai === "Đã gửi remit (xác minh)") m.remit_xac += 1;
+    ds.forEach((s) => {
+      const m = lay(String(s.ngay || "").slice(0, 7));
+      m.users.add(String(s.username || "").toLowerCase());
+      if (s.loai === "remit") {
+        m.so_remit += 1;
+        if (s.co_anh_tien) {
+          m.remit_tien += 1;
+          m.tien_remit += Number(s.so_tien || 0);
+        } else if (!s.co_anh) {
+          m.remit_chua += 1;
+        }
+      } else {
+        m.so_commission += 1;
+        if (s.co_anh_tien) {
+          m.comm_tien += 1;
+          m.tien_comm += Number(s.so_tien || 0);
+        } else if (!s.co_anh) {
+          m.comm_chua += 1;
+        }
+      }
+      if (s.co_anh && !s.co_anh_tien) m.anh_chua_ro += 1;
     });
-    tienList.forEach((t) => {
-      const m = lay(String(t.ngay).slice(0, 7));
-      m.so_lan += 1;
-      m.so_tien += Number(t.so_tien || 0);
-    });
-    return Array.from(map.values());
-  }
-
-  function veTheoNgay(caList, tienList, loc) {
-    const ds = sapXepDanhSach(gomTheoNgay(caList, tienList), loc, "ngay");
-    const tbody = $("bangNgay").querySelector("tbody");
-    if (!ds.length) {
-      tbody.innerHTML = '<tr><td colspan="8" class="trong">Không có dữ liệu theo ngày.</td></tr>';
-      return;
-    }
-    tbody.innerHTML = ds.map((d) => `
-      <tr>
-        <td class="ten-an">${thoatHtml(d.ngay_vn)}</td>
-        <td class="so">${dinhDangSo(d.so_ca)}</td>
-        <td class="so">${dinhDangSo(d.so_online)}</td>
-        <td class="so">${dinhDangSo(d.so_remit)}</td>
-        <td class="so">${dinhDangSo(d.comm_can)}</td>
-        <td class="so">${dinhDangSo(d.remit_chua)}</td>
-        <td class="so">${dinhDangSo(d.remit_xac)}</td>
-        <td class="so">${dinhDangSo(d.so_tien)}</td>
-      </tr>
-    `).join("");
-  }
-
-  function veTheoThang(caList, tienList, loc) {
-    const ds = sapXepDanhSach(gomTheoThang(caList, tienList), loc, "thang");
+    let dsThang = Array.from(map.values());
+    if (loc.sapXep === "ngay-cu") dsThang.sort((a, b) => a.thang.localeCompare(b.thang));
+    else dsThang.sort((a, b) => b.thang.localeCompare(a.thang));
     const tbody = $("bangThang").querySelector("tbody");
-    if (!ds.length) {
-      tbody.innerHTML = '<tr><td colspan="9" class="trong">Không có dữ liệu theo tháng.</td></tr>';
+    if (!dsThang.length) {
+      tbody.innerHTML = '<tr><td colspan="11" class="trong">Không có dữ liệu theo tháng.</td></tr>';
       return;
     }
-    tbody.innerHTML = ds.map((m) => `
+    tbody.innerHTML = dsThang.map((m) => `
       <tr>
         <td class="ten-an">${thoatHtml(dinhDangThang(m.thang))}</td>
-        <td class="so">${dinhDangSo(m.so_ca)}</td>
-        <td class="so">${dinhDangSo(m.so_online)}</td>
         <td class="so">${dinhDangSo(m.so_remit)}</td>
-        <td class="so">${dinhDangSo(m.comm_can)}</td>
+        <td class="so">${dinhDangSo(m.remit_tien)}</td>
         <td class="so">${dinhDangSo(m.remit_chua)}</td>
-        <td class="so">${dinhDangSo(m.remit_xac)}</td>
-        <td class="so">${dinhDangSo(m.so_lan)}</td>
-        <td class="so">${dinhDangSo(m.so_tien)}</td>
+        <td class="so">${dinhDangSo(m.so_commission)}</td>
+        <td class="so">${dinhDangSo(m.comm_tien)}</td>
+        <td class="so">${dinhDangSo(m.comm_chua)}</td>
+        <td class="so">${dinhDangSo(m.anh_chua_ro)}</td>
+        <td class="so">${dinhDangSo(m.tien_remit)}</td>
+        <td class="so">${dinhDangSo(m.tien_comm)}</td>
+        <td class="so">${dinhDangSo(m.users.size)}</td>
       </tr>
     `).join("");
-  }
-
-  function capNhatTatCa() {
-    if (!duLieu) return;
-    const loc = docBoLoc();
-    const caList = locCaTheoNgayTim(loc);
-    const tienList = locTienTheoNgayTim(loc);
-
-    veKPI(caList, tienList);
-    veTongQuan(caList, tienList, loc);
-    veBangCa("bangCa", caList, loc, true);
-    veBangCa("bangCommission", caList.filter((c) => c.online), loc, false);
-    veBangCa("bangRemit", caList.filter((c) => !c.online), loc, false);
-    veTien(tienList, loc);
-    veTheoNgay(caList, tienList, loc);
-    veTheoThang(caList, tienList, loc);
-
-    const dsNv = tongHopNhanVien(caList, tienList, { trangThai: "tat-ca" });
-    const online = caList.filter((c) => c.online).length;
-    const remit = caList.length - online;
-    const tongTien = tienList.reduce((s, t) => s + Number(t.so_tien || 0), 0);
-    $("ketQua").textContent =
-      `🔵 Đang hiển thị: ${dinhDangSo(caList.length)} ca · ` +
-      `${dinhDangSo(dsNv.length)} nhân viên · ` +
-      `online → công ty trả commission ${dinhDangSo(online)} ca · ` +
-      `không online → nhân viên gửi remit ${dinhDangSo(remit)} ca · ` +
-      `remit xác minh ${dinhDangTien(tongTien)}`;
   }
 
   function capNhatLuaChonTrangThai() {
     const sel = $("locTrangThai");
     let ds = DS_TAT_CA;
     if (tabHienTai === "tong-quan") ds = DS_TRANG_THAI_TONG_QUAN;
-    else if (tabHienTai === "ca-di-khach") ds = DS_TRANG_THAI_CA;
-    else if (tabHienTai === "cong-ty-commission") ds = DS_TRANG_THAI_COMMISSION;
-    else if (tabHienTai === "nhan-vien-remit") ds = DS_TRANG_THAI_REMIT;
+    else if (["su-kien", "commission", "remit", "chua-anh", "anh-chua-ro"]
+      .includes(tabHienTai)) ds = DS_TRANG_THAI_SU_KIEN;
     const cu = sel.value;
     sel.innerHTML = ds.map((o) =>
       `<option value="${thoatHtml(o.value)}">${thoatHtml(o.label)}</option>`).join("");
     sel.value = ds.some((o) => o.value === cu) ? cu : "tat-ca";
     sel.disabled = ds.length === 1;
+  }
+
+  function capNhatTatCa() {
+    if (!duLieu) return;
+    const loc = docBoLoc();
+    const ds = locSuKien(loc);
+
+    veKPI(ds);
+    veTongQuan(ds, loc);
+    veBangSuKien("bangSuKien", ds, loc);
+    veBangSuKien("bangCommission",
+      ds.filter((s) => s.loai === "commission"), loc);
+    veBangSuKien("bangRemit", ds.filter((s) => s.loai === "remit"), loc);
+    veBangSuKien("bangChuaAnh", ds.filter((s) => !s.co_anh), loc);
+    veBangSuKien("bangAnhChuaRo",
+      ds.filter((s) => s.co_anh && !s.co_anh_tien), loc);
+    veXacNhan(ds.filter((s) => s.co_anh_tien), loc);
+    veTheoThang(ds, loc);
+
+    const nv = tongHopNhanVien(ds);
+    const remit = ds.filter((s) => s.loai === "remit");
+    const comm = ds.filter((s) => s.loai === "commission");
+    $("ketQua").textContent =
+      `🔵 Đang hiển thị: ${dinhDangSo(ds.length)} sự kiện · ` +
+      `${dinhDangSo(nv.length)} nhân viên · ` +
+      `remit ${dinhDangSo(remit.length)} (có ảnh tiền ${dinhDangSo(remit.filter((s) => s.co_anh_tien).length)}) · ` +
+      `commission ${dinhDangSo(comm.length)} (có ảnh tiền ${dinhDangSo(comm.filter((s) => s.co_anh_tien).length)}) · ` +
+      `chưa ảnh ${dinhDangSo(ds.filter((s) => !s.co_anh).length)} · ` +
+      `ảnh chưa rõ tiền ${dinhDangSo(ds.filter((s) => s.co_anh && !s.co_anh_tien).length)}`;
   }
 
   function chonTab(tab) {
@@ -586,20 +541,22 @@
     });
 
     document.addEventListener("click", (ev) => {
-      const btnCa = ev.target.closest("[data-xem-ca]");
-      if (btnCa) {
-        const u = btnCa.getAttribute("data-xem-ca") || "";
+      const btnNv = ev.target.closest("[data-xem-nhanvien]");
+      if (btnNv) {
+        const u = btnNv.getAttribute("data-xem-nhanvien") || "";
         $("timKiem").value = u;
         $("locTrangThai").value = "tat-ca";
-        chonTab("ca-di-khach");
-        document.querySelector(".tabs").scrollIntoView({ behavior: "smooth", block: "start" });
+        chonTab("su-kien");
+        document.querySelector(".tabs").scrollIntoView(
+          { behavior: "smooth", block: "start" });
         return;
       }
       const btnChiTiet = ev.target.closest("[data-chi-tiet]");
       if (btnChiTiet) {
         const bang = btnChiTiet.getAttribute("data-bang");
         const idx = btnChiTiet.getAttribute("data-chi-tiet");
-        const row = document.querySelector(`[data-chi-tiet-row="${bang}-${idx}"]`);
+        const row = document.querySelector(
+          `[data-chi-tiet-row="${bang}-${idx}"]`);
         if (row) {
           const mo = row.hidden;
           row.hidden = !mo;
@@ -612,7 +569,8 @@
 
   function dienThongTinDauTrang() {
     const d = duLieu;
-    $("moTa").textContent = d.mo_ta || "Báo cáo nhân viên đi khách và remit/commission.";
+    $("moTa").textContent = d.mo_ta ||
+      "Báo cáo remit và commission theo dấu hiệu chat CSKH.";
     $("kyBaoCao").textContent =
       `🔵 Kỳ báo cáo: ${dinhDangNgay(d.tu_ngay)} → ${dinhDangNgay(d.den_ngay)}` +
       (d.so_thang ? ` (${d.so_thang} tháng)` : "");
