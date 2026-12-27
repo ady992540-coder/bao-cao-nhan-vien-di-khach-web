@@ -1,9 +1,11 @@
-# Báo cáo nhân viên đi khách & tiền đã chuyển 30 ngày
+# Báo cáo nhân viên đi khách & remit/commission từ 01/2025
 
 Website tĩnh (HTML/CSS/JS thuần) hiển thị:
 
-- Nhân viên có ca đi khách trong 30 ngày gần nhất.
-- Số tiền đã chuyển (remit) đã xác minh trong 30 ngày gần nhất.
+- Nhân viên có ca đi khách từ tháng 01/2025 đến tháng hiện tại.
+- Khách trả online → công ty trả commission cho nhân viên.
+- Không trả online → nhân viên gửi remit về công ty.
+- Remit đã xác minh bằng biên lai ảnh / tin hệ thống.
 - Bộ lọc theo khoảng ngày, tìm kiếm theo mã nhân viên / username / tên / địa điểm.
 - Tổng hợp theo ngày và theo tháng.
 - Nút **📗 Mở Google Sheet** để xem báo cáo gốc.
@@ -11,9 +13,9 @@ Website tĩnh (HTML/CSS/JS thuần) hiển thị:
 ## Dữ liệu
 
 - `data.json` được sinh tự động bởi `trien_khai_bao_cao_nhan_vien_di_khach.py`.
-- Nguồn: tin nhắn 30 ngày của 2 tài khoản CSKH (`_tin_nhan_vien_30n.json`)
-  đối chiếu biên lai remit đã kiểm tra ảnh (`DA_XAC_MINH` trong
-  `bao_cao_nhan_vien_gui_tien_30n.py`).
+- Nguồn: tin nhắn nhân viên từ 01/2025 đến nay của 2 tài khoản CSKH
+  (`_tin_nhan_vien_2025_nay.json`), đối chiếu biên lai remit đã kiểm tra ảnh
+  và tin hệ thống (`bao_cao_nhan_vien_gui_tien_30n.py`).
 - Không chứa mật khẩu, token hay API key.
 
 ## Chạy thử local
