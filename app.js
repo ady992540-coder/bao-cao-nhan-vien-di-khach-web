@@ -21,6 +21,90 @@
   ];
   const DS_TAT_CA = [{ value: "tat-ca", label: "Tất cả" }];
 
+  const COT_TONG_QUAN = [
+    { t: "STT", so: true }, { t: "Mã NV" }, { t: "Username" }, { t: "Tên" },
+    { t: "Tổng sự kiện", so: true }, { t: "Remit", so: true },
+    { t: "Remit có ảnh tiền", so: true }, { t: "Remit chưa ảnh", so: true },
+    { t: "Commission", so: true }, { t: "Commission có ảnh tiền", so: true },
+    { t: "Commission chưa ảnh", so: true }, { t: "Ảnh chưa rõ tiền", so: true },
+    { t: "Tiền remit ảnh (PHP)", so: true },
+    { t: "Tiền commission ảnh (PHP)", so: true },
+    { t: "Ngày gần nhất" }, { t: "Trạng thái" }, { t: "" },
+  ];
+  const COT_SU_KIEN = [
+    { t: "Ngày" }, { t: "Giờ" }, { t: "Loại" }, { t: "Mã NV" },
+    { t: "Username" }, { t: "Tên" }, { t: "Số liên quan" },
+    { t: "Trạng thái" }, { t: "Ảnh" }, { t: "Số tiền (PHP)", so: true },
+    { t: "Ghi chú" }, { t: "Link mốc" }, { t: "" },
+  ];
+  const COT_XAC_NHAN = [
+    { t: "Ngày" }, { t: "Giờ" }, { t: "Loại" }, { t: "Mã NV" },
+    { t: "Username" }, { t: "Tên" }, { t: "Số tiền (PHP)", so: true },
+    { t: "Phương thức" }, { t: "Trích đoạn OCR" }, { t: "Link ảnh" },
+    { t: "Link mốc" },
+  ];
+  const COT_THANG = [
+    { t: "Tháng" }, { t: "Sự kiện remit", so: true },
+    { t: "Remit có ảnh tiền", so: true }, { t: "Remit chưa ảnh", so: true },
+    { t: "Sự kiện commission", so: true },
+    { t: "Commission có ảnh tiền", so: true },
+    { t: "Commission chưa ảnh", so: true },
+    { t: "Ảnh chưa rõ tiền", so: true },
+    { t: "Tiền remit từ ảnh (PHP)", so: true },
+    { t: "Tiền commission từ ảnh (PHP)", so: true },
+    { t: "Số nhân viên", so: true },
+  ];
+  const TABS = [
+    {
+      id: "tong-quan", nhan: "🟢 Tổng quan nhân viên",
+      tieuDe: "🟢 Tổng quan nhân viên",
+      ghiChu: "Dấu hiệu remit: CSKH gửi số GCash công ty 093 119 00 421. Dấu hiệu commission: nhân viên gửi số điện thoại vào chat CSKH. Có ảnh bằng chứng số tiền = đã gửi; chưa có ảnh = chưa gửi.",
+      bang: "bangTongQuan", cot: COT_TONG_QUAN,
+    },
+    {
+      id: "su-kien", nhan: "🟠 Tất cả sự kiện",
+      tieuDe: "🟠 Tất cả sự kiện",
+      ghiChu: "Mỗi dòng là một mốc dấu hiệu. Bấm Chi tiết để xem ảnh bằng chứng, số tiền OCR và nội dung tin mốc.",
+      bang: "bangSuKien", cot: COT_SU_KIEN,
+    },
+    {
+      id: "commission", nhan: "🟣 Công ty gửi commission",
+      tieuDe: "🟣 Công ty gửi commission (nhân viên gửi số điện thoại)",
+      ghiChu: "Mốc là tin nhân viên gửi số điện thoại vào chat CSKH. Sau mốc có ảnh bằng chứng số tiền = đã trả; chưa có ảnh = chưa trả.",
+      bang: "bangCommission", cot: COT_SU_KIEN,
+    },
+    {
+      id: "remit", nhan: "🟡 Nhân viên gửi remit",
+      tieuDe: "🟡 Nhân viên gửi remit (CSKH gửi số GCash công ty)",
+      ghiChu: "Mốc là tin CSKH gửi số GCash công ty 093 119 00 421. Sau mốc có ảnh bằng chứng số tiền = đã gửi; chưa có ảnh = chưa gửi.",
+      bang: "bangRemit", cot: COT_SU_KIEN,
+    },
+    {
+      id: "chua-anh", nhan: "🔴 Chưa có ảnh",
+      tieuDe: "🔴 Chưa có ảnh bằng chứng",
+      ghiChu: "Các sự kiện chưa thấy ảnh của phía đối diện trong vòng 7 ngày sau mốc: nhân viên chưa gửi remit hoặc công ty chưa gửi commission.",
+      bang: "bangChuaAnh", cot: COT_SU_KIEN,
+    },
+    {
+      id: "anh-chua-ro", nhan: "🟡 Ảnh chưa rõ số tiền",
+      tieuDe: "🟡 Ảnh chưa rõ số tiền",
+      ghiChu: "Có ảnh sau mốc nhưng OCR chưa đọc được số tiền hoặc ảnh không phải biên lai chuyển tiền. Bấm Chi tiết để mở ảnh kiểm tra.",
+      bang: "bangAnhChuaRo", cot: COT_SU_KIEN,
+    },
+    {
+      id: "xac-nhan", nhan: "🟢 Đã xác nhận qua ảnh",
+      tieuDe: "🟢 Đã xác nhận qua ảnh",
+      ghiChu: "Các sự kiện có ảnh chuyển tiền và OCR đọc được số tiền. Bấm mở ảnh để đối chiếu.",
+      bang: "bangXacNhan", cot: COT_XAC_NHAN,
+    },
+    {
+      id: "theo-thang", nhan: "🟣 Theo tháng",
+      tieuDe: "🟣 Theo tháng",
+      ghiChu: "Tổng hợp theo tháng từ các sự kiện đang hiển thị sau bộ lọc.",
+      bang: "bangThang", cot: COT_THANG,
+    },
+  ];
+
   let duLieu = null;
   let tabHienTai = "tong-quan";
 
@@ -141,6 +225,25 @@
     if (s.includes("chưa rõ")) return "badge-vang";
     if (s === "Chưa có ảnh") return "badge-do";
     return "badge-xanh-duong";
+  }
+
+  function taoBang(id, cot) {
+    const the = (cot || []).map((c) =>
+      `<th${c.so ? ' class="so"' : ''}>${thoatHtml(c.t || c)}</th>`).join("");
+    return `<table id="${thoatHtml(id)}"><thead><tr>${the}</tr></thead><tbody></tbody></table>`;
+  }
+
+  function dungGiaoDien() {
+    $("thanhTab").innerHTML = TABS.map((t, i) =>
+      `<button class="tab${i === 0 ? ' active' : ''}" data-tab="${thoatHtml(t.id)}" role="tab" type="button">${thoatHtml(t.nhan)}</button>`
+    ).join("");
+    $("khuBang").innerHTML = TABS.map((t, i) =>
+      `<section id="tab-${thoatHtml(t.id)}" class="tab-panel${i === 0 ? ' active' : ''}" role="tabpanel">` +
+      `<h2>${thoatHtml(t.tieuDe)}</h2>` +
+      `<p class="ghi-chu">${thoatHtml(t.ghiChu)}</p>` +
+      `<div class="bang-cuon">${taoBang(t.bang, t.cot)}</div>` +
+      `</section>`
+    ).join("");
   }
 
   function tongHopNhanVien(dsSuKien) {
@@ -594,6 +697,7 @@
       return;
     }
     dienThongTinDauTrang();
+    dungGiaoDien();
     ganSuKien();
     capNhatLuaChonTrangThai();
     capNhatTatCa();
