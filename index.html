@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Báo cáo nhân viên đi khách và số tiền đã chuyển (remit) trong 30 ngày gần nhất, có bộ lọc theo ngày và username.">
+  <title>Báo cáo nhân viên đi khách và tiền đ</title>ã chuyển 30 ngày</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">🔴 BÁO CÁO 30 NGÀY GẦN NHẤT</div>
+      <h1>Báo cá</h1>o nhân viên đi khách &amp; tiền đã chuyển</h1>
+      <p class="subtitle" id="moTa">Đang tải dữ liệu…</p>
+      <div class="hero-meta">
+        <span id="kyBaoCao">🔵 Kỳ báo cáo: —</span>
+        <span id="capNhat">🟡 Cập nhật: —</span>
+      </div>
+      <div class="hero-actions">
+        <a id="linkSheet" class="btn btn-sheet" href="#" target="_blank" rel="noopener">📗 Mở Google Sheet</a>
+        <button id="btnIn" class="btn" type="button">🖨️ In / Lưu PDF</button>
+      </div>
+      <div class="stats" id="kpi" aria-label="Chỉ số tổng hợp"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel bo-loc" aria-label="Bộ lọc">
+      <div class="row">
+        <label class="field">
+          <span>🔵 Từ ngày</span>
+          <input id="tuNgay" type="date">
+        </label>
+        <label class="field">
+          <span>🔵 Đến ngày</span>
+          <input id="denNgay" type="</span>date">
+        </label>
+        <label class="field field-rong">
+          <span>🔵 Tìm kiếm</span>
+          <input id="timKiem" type="search" placeholder="Mã NV, username, tên, địa điểm…">
+        </label>
+</span>        <label class="field">
+          <span></span>🟡 Trạng thái</span>
+          <select id="locTrangThai"></select>
+        </label>
+        <label class="field">
+          <span>🟣 Sắp xếp</span>
+         </span> <select id="sapXep">
+            <option value="ngay-moi">Ngày mới nhất</option>
+            <option value="ngay-cu">Ngày cũ nhất</option>
+            <option value="tien-giam">Số tiền giảm dần</option>
+            <option value="ten-az">Tên A → Z</option>
+          </select>
+        </label>
+        <button id="btnXoaLoc" class="btn" type="button">🔄 Đặt lại bộ lọc</button>
+      </div>
+      <div class="ket-qua" id="ketQua" role="status" aria-live="polite">Đang tải…</div>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Các bảng báo cáo">
+      <button class="tab active" data-tab="tong-quan" role="tab" type="button">🟢 Tổng quan nhân viên</button>
+      <button class="tab" data-tab="ca-di-khach" role="tab" type="button">🟠 Ca đi khách</button>
+      <button class="tab" data-tab="chuyen-tien" role="tab" type="button">🔵 Tiền đã chuyển</button>
+      <button class="tab" data-tab="theo-ngay" role="tab" type="button">🟡 Theo ngày</button>
+      <button class="tab" data-tab="theo-thang" role="tab" type="button">🟣 Theo tháng</button>
+    </div>
+
+    <section id="tab-tong-quan" class="tab-panel active" role="tabpanel">
+      <h2>🟢 Tổng quan nhân viên đi khách</h2>
+      <p class="ghi-chu">Bấm <strong>Xem ca</strong> để lọc n</h2></strong>hanh các ca của nhân viên đó ở tab Ca đi khách.</p>
+      <div class="bang-cuon">
+        <table id="bangTongQuan">
+          <thead>
+            <tr>
+              <th class="so">STT</th>
+              <th>Mã NV</th>
+              <th>Username</th>
+              <th>Tên</th>
+              <th class="so">Số ca</th>
+              <th class="so">Khách trả online</th>
+              <th class="so">Thu tiền mặt</th>
+              <th>Ngày đi gần nhất</th>
+             </th></th></th> <th class="so">Đã chuyển (PHP)</th>
+              <th class="so">Số lần</th>
+              <th>Ngày chuyển gần nhất</th>
+              <th>Trạng thái tiền</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+</th></th>    <section id="tab-ca-di-khach" class="tab-panel" role="tabpanel">
+      <h2>🟠 Ca</h2> đi khách</h2>
+      <p class="ghi-chu">Bấm <strong>Chi tiết</strong> để xem bằng chứng tin nhắn của từng ca.</p>
+     </strong> <div class="bang-cuon">
+        <table id="bangCa">
+          <thead>
+            <tr>
+              <th>Ngày</th>
+              <th>Mã NV</th>
+              <th>Username</th>
+              <th>Tên</th>
+              <th>Địa điểm</th>
+              <th>Gói dịch vụ</th>
+              <th>Hình thức</th>
+              <th>Trạng thái</th>
+              <th>Bằng chứng</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-chuyen-tien" class="tab-panel" role="</th></th></th></th></th></th></th></th>tabpanel">
+      <h2>🔵 Tiền đã chuyển (remit) đã xác minh</h2>
+      <p class="ghi-chu">Chỉ gồm biên lai GCash / Pay&amp;Go / InstaPay đã mở ảnh kiểm tra thực tế.</p>
+      <div class="bang-cuon">
+        <table id="bangTien">
+          <thead>
+            <tr>
+              <th>Ngày</th>
+              <th>M</h2></th></th>ã NV</th>
+              <th>Username</th>
+              <th>Tên</th>
+              <th class="so">Số tiền (PHP)</th>
+              <th>Hình thức / Ghi chú</th>
+              <th>Link bằng chứng</th>
+            </tr>
+</th>          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+</th></th>    </section>
+
+    <section id="tab-theo-ngay" class="tab-panel" role="tabpanel">
+      <h2>🟡 Theo ngày</h2>
+      <div class="bang-cuon">
+        <table id="bangNgay">
+          <thead>
+            <tr>
+              <th>Ngày</th>
+              <th class="so">Số ca đi khách</th>
+              <th class="so">Khách trả online</th>
+              <th class="so">Thu tiền mặt</th>
+              <th class="so">Số lần chuyển tiền</th</h2></th>>
+              <th class="so">Tiền đã chuyển (PHP)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-theo-thang" class="tab-panel" role="tabpanel">
+      <h2>🟣 Theo tháng</h2>
+     </h2> <div class="bang-cuon">
+        <table id="bangThang">
+          <thead>
+            <tr>
+              <th>Tháng</th>
+              <th class="so">Số ca đi khách</th>
+             </th> <th class="so">Số nhân viên đi khách</th>
+              <th class="so">Số lần chuyển tiền</th>
+              <th class="so">Tiền đã chuyển (PHP)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p></p>🟤 Nguồn dữ liệu: <code>_tin_nhan_vien_30n.json</code> và biên la</code>i remit đã kiểm tra ảnh. Website chỉ hiển thị dữ liệu tổng hợp, không chứa token hay mật khẩu.</p>
+      <p>🟢 Đồ</p>ng bộ với Google Sheet: <a id="linkSheet2" href="#" target="_blank" rel="noopener">Mở báo cáo Google Sheet</a></p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
