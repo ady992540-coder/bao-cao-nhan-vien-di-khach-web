@@ -30,4 +30,4 @@ python -X utf8 trien_khai_bao_cao_nhan_vien_di_khach.py
 ```
 
 Script sẽ tạo/cập nhật repo GitHub public và Static Site miễn phí trên Render
-(tài khoản chưa dùng: `church.massofferings@gmail.com`).
+(tài khoản chưa có service đang chạy: `church.massintentions@gmail.com`).
